@@ -1,0 +1,7 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Losewood Architectural Joinery Symbol (Dark Ground) -->
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1f1b16" stroke="#efe9de" stroke-width="2.5"/>
+  <path d="M16 14H26V38H48V48H16V14Z" fill="#efe9de"/>
+  <path d="M32 14H48V30H39V23H32V14Z" fill="#efe9de" fill-opacity="0.22"/>
+  <rect x="32" y="24" width="10" height="10" rx="2" fill="#d96b43"/>
+</svg>

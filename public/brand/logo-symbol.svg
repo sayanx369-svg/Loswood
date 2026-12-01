@@ -1,0 +1,10 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Losewood Architectural Joinery Symbol (Light Ground) -->
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#f7f4ee" stroke="#1f1b16" stroke-width="2.5"/>
+  <!-- Vertical timber beam -->
+  <path d="M16 14H26V38H48V48H16V14Z" fill="#1f1b16"/>
+  <!-- Mitered upper-right joinery brace -->
+  <path d="M32 14H48V30H39V23H32V14Z" fill="#1f1b16" fill-opacity="0.22"/>
+  <!-- Burnt-sienna wedged tenon key locking the L joint -->
+  <rect x="32" y="24" width="10" height="10" rx="2" fill="#a23f1c"/>
+</svg>
