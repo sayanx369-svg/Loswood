@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --midnight: #17120f;
+  --deep-coffee: #291c16;
+  --surface-elevated: #211713;
+  --amber: #c68b52;
+  --amber-bright: #dba26b;
+  --cream: #f4e9da;
+  --beige: #b9a895;
+  --hairline: rgba(244, 233, 218, 0.12);
+  --hairline-amber: rgba(198, 139, 82, 0.3);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-midnight: var(--midnight);
+  --color-coffee: var(--deep-coffee);
+  --color-amber: var(--amber);
+  --color-cream: var(--cream);
+  --color-beige: var(--beige);
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--midnight);
+  color: var(--cream);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(198, 139, 82, 0.28);
+  color: #f4e9da;
+}
+
+/* Subtle tactile warm paper grain overlay */
+.ember-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
