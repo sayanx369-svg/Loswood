@@ -7,6 +7,7 @@ import {
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { LosewoodAiConcierge } from "@/components/LosewoodAiConcierge";
 import { SITE } from "@/lib/site";
 
 const instrumentSans = Instrument_Sans({
@@ -30,21 +31,29 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: {
-    default: "Losewood — Websites, Storefronts & Practical AI Automation",
+    default: "Losewood — Digital Experiences. Crafted with Purpose.",
     template: "%s | Losewood",
   },
   description: SITE.description,
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/brand/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/brand/app-icon.svg", type: "image/svg+xml" }],
+    shortcut: ["/icon.svg"],
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: SITE.domain,
     siteName: SITE.name,
-    title: "Losewood — Websites, Storefronts & Practical AI Automation",
+    title: "Losewood — Digital Experiences. Crafted with Purpose.",
     description: SITE.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Losewood — Websites, Storefronts & Practical AI Automation",
+    title: "Losewood — Digital Experiences. Crafted with Purpose.",
     description: SITE.description,
   },
 };
@@ -55,9 +64,10 @@ const organizationSchema = {
   name: SITE.name,
   url: SITE.domain,
   email: SITE.email,
+  sameAs: [SITE.instagramHref],
   description: SITE.description,
   areaServed: "IN",
-  priceRange: "₹14,999 - ₹64,999+",
+  priceRange: "₹999 - ₹14,999+",
   serviceType: [
     "Website Development",
     "E-commerce Development",
@@ -84,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <LosewoodAiConcierge />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

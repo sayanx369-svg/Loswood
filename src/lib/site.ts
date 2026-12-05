@@ -1,33 +1,40 @@
-const rawWhatsapp = process.env.NEXT_PUBLIC_LOSEWOOD_WHATSAPP?.replace(/\D/g, "") ?? "";
+const instagramHref =
+  process.env.NEXT_PUBLIC_LOSEWOOD_INSTAGRAM?.trim() ||
+  "https://www.instagram.com/losewoodweb/";
 
 export const SITE = {
   name: "Losewood",
   domain: "https://losewood.store",
   hostname: "losewood.store",
-  email: "hello@losewood.store",
+  email: "hellolosewood@gmail.com",
   tagline: "Custom websites, storefronts, and practical AI workflows built to hold up",
   description:
     "Losewood is a digital studio helping Indian businesses and growing brands launch custom Next.js websites, e-commerce stores, and practical AI enquiry automations with transparent INR pricing.",
   responseWindow: "Within 1 business day (Mon–Sat, IST)",
   availability: "Accepting projects · India & remote",
   lastUpdatedLegal: "December 1, 2026",
-  whatsappNumber: rawWhatsapp,
-  whatsappHref: rawWhatsapp
-    ? `https://wa.me/${rawWhatsapp}?text=${encodeURIComponent(
-        "Hello Losewood, I would like to discuss a website or automation project."
-      )}`
-    : "",
+  instagramUsername: "LosewoodWeb",
+  instagramHandle: "@LosewoodWeb",
+  instagramHref,
+  whatsappNumber: "",
+  whatsappStatus: "Coming Soon",
+  whatsappHref: "",
   socialLinks: [
-    process.env.NEXT_PUBLIC_LOSEWOOD_INSTAGRAM
-      ? { label: "Instagram", href: process.env.NEXT_PUBLIC_LOSEWOOD_INSTAGRAM }
-      : null,
+    { label: "Instagram", handle: "@LosewoodWeb", href: instagramHref },
     process.env.NEXT_PUBLIC_LOSEWOOD_LINKEDIN
-      ? { label: "LinkedIn", href: process.env.NEXT_PUBLIC_LOSEWOOD_LINKEDIN }
+      ? {
+          label: "LinkedIn",
+          handle: "Losewood",
+          href: process.env.NEXT_PUBLIC_LOSEWOOD_LINKEDIN,
+        }
       : null,
     process.env.NEXT_PUBLIC_LOSEWOOD_X
-      ? { label: "X", href: process.env.NEXT_PUBLIC_LOSEWOOD_X }
+      ? { label: "X", handle: "Losewood", href: process.env.NEXT_PUBLIC_LOSEWOOD_X }
       : null,
-  ].filter((item): item is { label: string; href: string } => item !== null),
+  ].filter(
+    (item): item is { label: string; handle: string; href: string } =>
+      item !== null
+  ),
 } as const;
 
 export interface NavItem {

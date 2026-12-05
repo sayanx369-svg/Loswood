@@ -22,6 +22,7 @@ export interface AgencyPackage {
   name: string;
   startingPriceInr: number;
   priceLabel: string;
+  originalPriceLabel?: string;
   recommendedCustomer: string;
   summary: string;
   pagesIncluded: string;
@@ -49,8 +50,9 @@ export const AGENCY_PACKAGES: readonly AgencyPackage[] = [
     code: "PKG-A",
     serviceSlug: "website-development",
     name: "Basic Business Website",
-    startingPriceInr: 14999,
-    priceLabel: "₹14,999",
+    startingPriceInr: 999,
+    priceLabel: "₹999",
+    originalPriceLabel: "₹5,600",
     recommendedCustomer:
       "Local businesses, clinics, tutors, and solo consultants launching their first credible web presence",
     summary:
@@ -82,8 +84,9 @@ export const AGENCY_PACKAGES: readonly AgencyPackage[] = [
     code: "PKG-B",
     serviceSlug: "website-development",
     name: "Professional Business Website",
-    startingPriceInr: 29999,
-    priceLabel: "₹29,999",
+    startingPriceInr: 4999,
+    priceLabel: "₹4,999",
+    originalPriceLabel: "₹14,999",
     recommendedCustomer:
       "Growing service businesses, restaurants, salons, gyms, and clinics wanting bespoke sections and stronger lead conversion",
     summary:
@@ -116,8 +119,9 @@ export const AGENCY_PACKAGES: readonly AgencyPackage[] = [
     code: "PKG-C",
     serviceSlug: "website-development",
     name: "Premium Business Website",
-    startingPriceInr: 54999,
-    priceLabel: "₹54,999",
+    startingPriceInr: 9999,
+    priceLabel: "₹9,999",
+    originalPriceLabel: "₹29,999",
     recommendedCustomer:
       "Established companies, agencies, B2B firms, and multi-location brands needing custom interactive tools and deeper content systems",
     summary:
@@ -149,8 +153,9 @@ export const AGENCY_PACKAGES: readonly AgencyPackage[] = [
     code: "PKG-D",
     serviceSlug: "ecommerce-development",
     name: "E-commerce Website",
-    startingPriceInr: 64999,
-    priceLabel: "₹64,999",
+    startingPriceInr: 14999,
+    priceLabel: "₹14,999",
+    originalPriceLabel: "₹39,999",
     recommendedCustomer:
       "D2C product brands, food & pantry labels, boutiques, and retail stores launching a fast online storefront",
     summary:
@@ -182,8 +187,9 @@ export const AGENCY_PACKAGES: readonly AgencyPackage[] = [
     code: "PKG-E",
     serviceSlug: "ai-automation",
     name: "Custom AI Automation Project",
-    startingPriceInr: 24999,
-    priceLabel: "₹24,999",
+    startingPriceInr: 5999,
+    priceLabel: "₹5,999",
+    originalPriceLabel: "₹19,999",
     recommendedCustomer:
       "Small and mid-sized businesses wanting to automate enquiry triage, WhatsApp/email routing, or repetitive data workflows safely",
     summary:

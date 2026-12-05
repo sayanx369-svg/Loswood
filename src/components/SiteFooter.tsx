@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, ArrowUpRight, MessageSquare } from "lucide-react";
 import { BrandMark } from "./BrandMark";
+import { Instagram3DEmblem } from "./SocialConnectShowcase";
 import { FOOTER_COLUMNS, SITE } from "@/lib/site";
 
 export function SiteFooter() {
@@ -22,31 +23,37 @@ export function SiteFooter() {
                 {SITE.email}
               </a>
 
-              {SITE.whatsappHref && (
-                <a
-                  href={SITE.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-fit items-center gap-2 font-medium text-[var(--text-primary)] transition-colors duration-150 hover:text-[var(--accent)]"
-                >
-                  <MessageSquare className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.5} aria-hidden="true" />
-                  WhatsApp Studio Enquiry
-                </a>
-              )}
+              <a
+                href={SITE.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lw-ai-glass-rim lw-ai-shine inline-flex w-fit items-center gap-2.5 rounded-full bg-[#17130f] py-1.5 pl-1.5 pr-3.5 text-[13px] font-medium text-[#f7f4ee] shadow-[0_10px_24px_rgba(31,27,22,0.18)] transition-transform duration-200 hover:-translate-y-0.5"
+              >
+                <Instagram3DEmblem size="sm" tiltX={-3} tiltY={5} />
+                <span>Instagram · {SITE.instagramHandle}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#dfc498]" aria-hidden="true" />
+              </a>
 
-              {SITE.socialLinks.length > 0 && (
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1.5 font-mono text-[11.5px] text-[var(--text-secondary)]">
+                <MessageSquare className="h-3.5 w-3.5 text-[var(--accent)]" strokeWidth={1.5} aria-hidden="true" />
+                <span>WhatsApp Business · {SITE.whatsappStatus}</span>
+              </div>
+
+              {SITE.socialLinks.filter((s) => s.label !== "Instagram").length > 0 && (
                 <div className="flex flex-wrap gap-3 pt-1">
-                  {SITE.socialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono text-[12px] text-[var(--text-secondary)] underline underline-offset-4 hover:text-[var(--accent)]"
-                    >
-                      {social.label}
-                    </a>
-                  ))}
+                  {SITE.socialLinks
+                    .filter((s) => s.label !== "Instagram")
+                    .map((social) => (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[12px] text-[var(--text-secondary)] underline underline-offset-4 hover:text-[var(--accent)]"
+                      >
+                        {social.label}
+                      </a>
+                    ))}
                 </div>
               )}
 

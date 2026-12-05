@@ -71,7 +71,126 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .animate-studio-enter {
-    animation: none;
+  .animate-studio-enter,
+  .lw-ai-orbit-slow,
+  .lw-ai-orbit-rev,
+  .lw-ai-core-pulse,
+  .lw-ai-wave-bar {
+    animation: none !important;
   }
+  .lw-ai-shine::after {
+    transition: none !important;
+  }
+}
+
+@keyframes lw-orbit-slow {
+  0% {
+    transform: rotateX(62deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(62deg) rotateZ(360deg);
+  }
+}
+
+@keyframes lw-orbit-rev {
+  0% {
+    transform: rotateY(64deg) rotateX(18deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateY(64deg) rotateX(18deg) rotateZ(0deg);
+  }
+}
+
+@keyframes lw-core-float {
+  0%,
+  100% {
+    transform: translateZ(10px) scale(1);
+  }
+  50% {
+    transform: translateZ(18px) scale(1.06);
+  }
+}
+
+@keyframes lw-wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.lw-ai-orbit-slow {
+  animation: lw-orbit-slow 9s linear infinite;
+}
+
+.lw-ai-orbit-rev {
+  animation: lw-orbit-rev 12s linear infinite;
+}
+
+.lw-ai-core-pulse {
+  animation: lw-core-float 3.4s ease-in-out infinite;
+}
+
+.lw-ai-wave-bar {
+  animation: lw-wave-bar 1.15s ease-in-out infinite;
+}
+
+.lw-ai-glass-rim {
+  position: relative;
+}
+
+.lw-ai-glass-rim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(223, 196, 152, 0.52) 0%,
+    rgba(255, 255, 255, 0.14) 22%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0.14) 78%,
+    rgba(223, 196, 152, 0.42) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.lw-ai-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.lw-ai-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(223, 196, 152, 0.28) 50%,
+    transparent 76%
+  );
+  transform: translateX(-130%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lw-ai-shine:hover::after,
+.lw-ai-shine:focus-visible::after {
+  transform: translateX(130%);
 }

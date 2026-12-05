@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Check, CheckCircle2, Loader2, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Check, CheckCircle2, Loader2, ArrowUpRight, ShieldCheck, Sparkles } from "lucide-react";
+import { getPortfolioBySlug } from "@/lib/portfolio";
 import {
   AGENCY_PACKAGES,
   DESIRED_FEATURES,
@@ -56,6 +58,10 @@ export function QuoteForm() {
   const initialServiceParam = searchParams.get("service");
   const initialAddonParam = searchParams.get("addon");
   const initialMaintParam = searchParams.get("maintenance");
+  const initialRefParam = searchParams.get("ref");
+  const referencedProject = initialRefParam
+    ? getPortfolioBySlug(initialRefParam)
+    : undefined;
 
   const startPackageId = resolveInitialPackage(
     initialPackageParam,
@@ -98,7 +104,11 @@ export function QuoteForm() {
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
-  const [summary, setSummary] = useState("");
+  const [summary, setSummary] = useState(() =>
+    referencedProject
+      ? `Looking to build a custom website inspired by ${referencedProject.title} (${referencedProject.displayCategory}) tailored to our brand, content, and customer workflow.`
+      : ""
+  );
   const [honeypot, setHoneypot] = useState("");
   const formStartedAtRef = useRef<number | undefined>(undefined);
 
@@ -246,7 +256,7 @@ export function QuoteForm() {
       });
     } catch {
       setServerError(
-        "Network error while submitting your enquiry. Please try again or email hello@losewood.store."
+        "Network error while submitting your enquiry. Please try again or email hellolosewood@gmail.com."
       );
     } finally {
       setIsSubmitting(false);
@@ -342,6 +352,30 @@ export function QuoteForm() {
         className="space-y-8 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 sm:p-8 lg:col-span-8"
       >
         {serverError && <FormErrorBanner message={serverError} />}
+
+        {referencedProject && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-4 py-3 text-[13px] text-[var(--text-primary)]">
+            <div className="flex items-center gap-2.5">
+              <Sparkles
+                className="h-4 w-4 shrink-0 text-[var(--accent)]"
+                aria-hidden="true"
+              />
+              <span>
+                Scoping a build inspired by{" "}
+                <strong className="font-semibold">
+                  {referencedProject.title}
+                </strong>{" "}
+                ({referencedProject.displayCategory})
+              </span>
+            </div>
+            <Link
+              href={`/portfolio/${referencedProject.slug}`}
+              className="font-mono text-[12px] font-medium text-[var(--accent)] underline underline-offset-4 hover:text-[var(--accent-hover)]"
+            >
+              Inspect reference
+            </Link>
+          </div>
+        )}
 
         {/* Honeypot spam trap */}
         <div className="sr-only" aria-hidden="true">

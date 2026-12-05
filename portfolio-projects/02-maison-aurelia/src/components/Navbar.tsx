@@ -71,14 +71,13 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <a
             href="#reservations"
-            className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#C5A46D]/60 bg-[#C5A46D] px-4 text-[13px] font-medium text-[#11100E] transition-[background-color,transform] duration-200 hover:bg-[#D4B47E] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F1EBDD]"
+            className="hidden h-10 items-center gap-2 rounded-[8px] border border-[#C5A46D]/60 bg-[#C5A46D] px-4 text-[13px] font-medium text-[#11100E] transition-[background-color,transform] duration-200 hover:bg-[#D4B47E] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F1EBDD] sm:inline-flex"
           >
             <CalendarDays className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-            <span className="hidden sm:inline">Reserve a Table</span>
-            <span className="sm:hidden">Reserve</span>
+            <span>Reserve a Table</span>
           </a>
 
           <button

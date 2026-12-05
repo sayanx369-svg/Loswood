@@ -4,6 +4,7 @@ import { Mail, Clock, ArrowRight, Check, MessageSquare } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { BrandMark } from "@/components/BrandMark";
 import { ContactForm } from "@/components/ContactForm";
+import { SocialConnectShowcase } from "@/components/SocialConnectShowcase";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -103,38 +104,49 @@ export default function ContactPage() {
                   />
                   <div>
                     <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                      WhatsApp &amp; social channels
+                      Instagram &amp; WhatsApp Business
                     </p>
-                    {SITE.whatsappHref ? (
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       <a
-                        href={SITE.whatsappHref}
+                        href={SITE.instagramHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] hover:underline"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-1 text-[13px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                       >
-                        Chat on WhatsApp
+                        Instagram ({SITE.instagramHandle})
                         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                       </a>
-                    ) : (
-                      <p className="mt-0.5 text-[13px] leading-5 text-[var(--text-secondary)]">
-                        Direct WhatsApp enquiry activates once our dedicated
-                        business line is connected. Please use this form or{" "}
-                        {SITE.email} in the meantime.
-                      </p>
-                    )}
-                    {SITE.socialLinks.length > 0 && (
+                      <span className="inline-flex items-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-raised)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)]">
+                        WhatsApp · {SITE.whatsappStatus}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-[13px] leading-5 text-[var(--text-secondary)]">
+                      Follow or message{" "}
+                      <a
+                        href={SITE.instagramHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--accent)]"
+                      >
+                        {SITE.instagramHandle}
+                      </a>{" "}
+                      on Instagram while our WhatsApp Business desk prepares to launch.
+                    </p>
+                    {SITE.socialLinks.filter((s) => s.label !== "Instagram").length > 0 && (
                       <div className="mt-2 flex flex-wrap gap-3">
-                        {SITE.socialLinks.map((social) => (
-                          <a
-                            key={social.label}
-                            href={social.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-mono text-[12px] text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--accent)]"
-                          >
-                            {social.label}
-                          </a>
-                        ))}
+                        {SITE.socialLinks
+                          .filter((s) => s.label !== "Instagram")
+                          .map((social) => (
+                            <a
+                              key={social.label}
+                              href={social.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-mono text-[12px] text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--accent)]"
+                            >
+                              {social.label}
+                            </a>
+                          ))}
                       </div>
                     )}
                   </div>
@@ -208,6 +220,12 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-raised)]/55 py-16">
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <SocialConnectShowcase heading="Connect via Instagram or upcoming WhatsApp Business" />
         </div>
       </section>
     </>

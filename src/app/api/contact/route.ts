@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { dispatchEnquiryEmails } from "@/lib/email";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import {
   checkSpamSignals,
@@ -80,10 +81,30 @@ export async function POST(request: Request) {
       }
     }
 
+    const emailResult = await dispatchEnquiryEmails({
+      kind: "contact",
+      referenceId,
+      customerName: record.name,
+      customerEmail: record.email,
+      subjectSummary: record.topic,
+      bodyText: [
+        `Reference: ${referenceId}`,
+        `Submitted: ${submittedAt}`,
+        `Name: ${record.name}`,
+        `Email: ${record.email}`,
+        `Topic: ${record.topic}`,
+        "",
+        "Message:",
+        record.message,
+      ].join("\n"),
+    });
+
     console.info("[Losewood Contact] Enquiry received:", {
       referenceId,
       topic: record.topic,
       submittedAt,
+      emailDelivered: emailResult.delivered,
+      notificationTarget: emailResult.recipient,
     });
 
     return NextResponse.json(
@@ -91,7 +112,11 @@ export async function POST(request: Request) {
         ok: true,
         referenceId,
         submittedAt,
-        message: "Your message has been logged for review.",
+        emailDelivered: emailResult.delivered,
+        supportEmail: emailResult.recipient,
+        message: emailResult.delivered
+          ? "Your message has been logged and emailed to our studio team."
+          : "Your message has been logged with your reference ID. Automated email delivery requires email provider configuration (you may also reach hellolosewood@gmail.com).",
       },
       { status: 201 }
     );
@@ -99,7 +124,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        message: "An unexpected server error occurred. Please email hello@losewood.store directly.",
+        message: "An unexpected server error occurred. Please email hellolosewood@gmail.com directly.",
       },
       { status: 500 }
     );

@@ -2,125 +2,141 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import { PORTFOLIO_ENTRIES } from "@/lib/portfolio";
-import { ProjectMockupPreview } from "./ProjectMockupPreview";
+import { ArrowUpRight, Check, ChevronDown, Info } from "lucide-react";
 import { FAQ_CATEGORIES } from "@/lib/faq";
+import { PORTFOLIO_ENTRIES, type PortfolioEntry } from "@/lib/portfolio";
+import { ProjectMockupPreview } from "./ProjectMockupPreview";
 
 const FEATURED_SLUGS = [
-  "kesar-hearth-bistro",
-  "malabar-spice-pantry",
+  "the-ember-and-oak",
+  "maison-aurelia",
+  "bun-theory",
   "timberline-craft-goods",
   "ironwood-strength-club",
   "noor-studio-apothecary",
   "losewood-agency-platform",
 ] as const;
 
-const PREVIEW_FAQ_IDS = [
-  "website-cost",
-  "delivery-timeline",
-  "buy-domain-separately",
-  "whatsapp-contact",
-  "design-revisions",
-] as const;
-
 export function HomePortfolioShowcase() {
-  const featured = PORTFOLIO_ENTRIES.filter((entry) =>
-    (FEATURED_SLUGS as readonly string[]).includes(entry.slug)
+  const featured = FEATURED_SLUGS.map((slug) =>
+    PORTFOLIO_ENTRIES.find((entry) => entry.slug === slug)
+  ).filter((entry): entry is PortfolioEntry => Boolean(entry));
+
+  const [activeSlug, setActiveSlug] = useState<string>(
+    featured[0]?.slug ?? "the-ember-and-oak"
   );
-  const [activeSlug, setActiveSlug] = useState<string>(featured[0].slug);
+
   const activeEntry =
-    featured.find((entry) => entry.slug === activeSlug) ?? featured[0];
+    featured.find((item) => item.slug === activeSlug) ?? featured[0];
+
+  if (!activeEntry) return null;
 
   return (
-    <div className="space-y-6">
-      <div
-        role="tablist"
-        aria-label="Featured industry website concepts"
-        className="flex flex-wrap gap-2"
-      >
+    <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+      {/* Selector rail */}
+      <div className="space-y-2.5 lg:col-span-5">
         {featured.map((entry) => {
-          const isSelected = entry.slug === activeEntry.slug;
+          const isActive = entry.slug === activeEntry.slug;
           return (
             <button
-              key={entry.slug}
+              key={entry.id}
               type="button"
-              role="tab"
-              aria-selected={isSelected}
               onClick={() => setActiveSlug(entry.slug)}
-              className={`inline-flex h-9 items-center gap-2 rounded-[8px] px-3.5 text-[13px] font-medium transition-[background-color,color,border-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
-                isSelected
-                  ? "bg-[var(--bg-dark)] text-[var(--bg-page)]"
-                  : "border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              aria-pressed={isActive}
+              className={`w-full rounded-xl border p-4 text-left transition-all ${
+                isActive
+                  ? "border-[var(--border-strong)] bg-[var(--bg-card)] shadow-[0_8px_24px_-16px_rgba(31,27,22,0.3)]"
+                  : "border-[var(--border-hairline)] bg-[var(--bg-card)]/55 hover:border-[var(--border-strong)] hover:bg-[var(--bg-card)]"
               }`}
             >
-              <span>{entry.category}</span>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`h-2 w-2 rounded-full transition-colors ${
+                      isActive ? "bg-[var(--accent)]" : "bg-[var(--border-strong)]"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                    {entry.displayCategory}
+                  </span>
+                </div>
+                <span
+                  className={`rounded-full px-2 py-0.5 font-mono text-[10px] ${
+                    entry.status === "Live Production"
+                      ? "bg-[var(--positive-soft)] text-[var(--positive)]"
+                      : entry.featured
+                      ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "bg-[var(--bg-raised)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {entry.featured ? "Featured Concept" : entry.status}
+                </span>
+              </div>
+              <p className="mt-1.5 font-serif text-[22px] leading-snug text-[var(--text-primary)]">
+                {entry.title}
+              </p>
+              <p className="mt-1 text-[13.5px] leading-5 text-[var(--text-secondary)]">
+                {entry.positioning}
+              </p>
             </button>
           );
         })}
       </div>
 
-      <div className="rounded-[18px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 sm:p-8">
-        <div className="grid grid-cols-1 items-center gap-8 xl:grid-cols-12">
-          <div className="xl:col-span-5">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span
-                className={`rounded-[6px] px-2.5 py-1 font-mono text-[11px] font-medium ${
-                  activeEntry.kind === "Live Agency Build"
-                    ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "bg-[var(--bg-raised)] text-[var(--text-secondary)]"
-                }`}
-              >
-                {activeEntry.kind}
-              </span>
-              <span className="font-mono text-[12px] text-[var(--text-muted)]">
-                {activeEntry.category}
-              </span>
-            </div>
+      {/* Interactive live preview canvas */}
+      <div className="lg:col-span-7">
+        <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-raised)]/70 p-5 sm:p-6">
+          <ProjectMockupPreview entry={activeEntry} mode="combined" />
 
-            <h3 className="mt-4 font-serif text-[30px] leading-[1.1] tracking-[-0.02em] text-[var(--text-primary)]">
-              {activeEntry.title}
-            </h3>
-            <p className="mt-3 text-[15px] leading-7 text-[var(--text-secondary)]">
-              {activeEntry.summary}
-            </p>
-
-            <div className="mt-4 space-y-2 border-t border-[var(--border-hairline)] pt-4">
-              <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                Key capabilities demonstrated
+          <div className="mt-5 flex flex-col justify-between gap-4 border-t border-[var(--border-hairline)] pt-5 sm:flex-row sm:items-end">
+            <div className="max-w-lg">
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                {activeEntry.projectType} · {activeEntry.domainOrLabel}
               </p>
-              <ul className="space-y-1.5 text-[13px] leading-5 text-[var(--text-secondary)]">
-                {activeEntry.featuresDelivered.slice(0, 3).map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span
-                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]"
+              <p className="mt-1.5 text-[14.5px] leading-6 text-[var(--text-secondary)]">
+                {activeEntry.summary}
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
+                {activeEntry.features.slice(0, 3).map((feat) => (
+                  <li
+                    key={feat}
+                    className="inline-flex items-center gap-1.5 text-[12.5px] text-[var(--text-primary)]"
+                  >
+                    <Check
+                      className="h-3.5 w-3.5 text-[var(--accent)]"
                       aria-hidden="true"
                     />
-                    <span>{item}</span>
+                    {feat}
                   </li>
                 ))}
               </ul>
+              {activeEntry.simulationDisclosure && (
+                <p className="mt-3 flex items-center gap-1.5 text-[12px] text-[var(--text-muted)]">
+                  <Info
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+                    aria-hidden="true"
+                  />
+                  <span>{activeEntry.simulationDisclosure}</span>
+                </p>
+              )}
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="flex shrink-0 flex-wrap gap-2.5">
               <Link
                 href={`/portfolio/${activeEntry.slug}`}
-                className="inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-[var(--bg-dark)] px-4 text-[13px] font-medium text-[var(--bg-page)] hover:bg-[#312b24]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-dark)] px-4 py-2 text-[13px] font-medium text-[#fdfbf7] transition-colors hover:bg-[#332c24]"
               >
                 Inspect Case Study
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
-                href={`/quote?package=${activeEntry.recommendedPackageId}`}
-                className="inline-flex h-10 items-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-page)] px-4 text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-raised)]"
+                href={`/quote?package=${activeEntry.recommendedPackageId}&ref=${activeEntry.slug}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2 text-[13px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)]"
               >
-                Scope Similar Build
+                Request a Similar Website
               </Link>
             </div>
-          </div>
-
-          <div className="xl:col-span-7">
-            <ProjectMockupPreview entry={activeEntry} mode="combined" />
           </div>
         </div>
       </div>
@@ -128,45 +144,49 @@ export function HomePortfolioShowcase() {
   );
 }
 
-export function HomeFaqPreview() {
-  const allItems = FAQ_CATEGORIES.flatMap((c) => c.items);
-  const previewItems = PREVIEW_FAQ_IDS.map((id) =>
-    allItems.find((item) => item.id === id)
-  ).filter((item): item is NonNullable<typeof item> => Boolean(item));
+const HOME_FAQ_PREVIEW_ITEMS = [
+  FAQ_CATEGORIES[0]?.items[0],
+  FAQ_CATEGORIES[0]?.items[3],
+  FAQ_CATEGORIES[1]?.items[0],
+  FAQ_CATEGORIES[2]?.items[0],
+  FAQ_CATEGORIES[4]?.items[0],
+  FAQ_CATEGORIES[5]?.items[0],
+].filter((item): item is NonNullable<typeof item> => Boolean(item));
 
+export function HomeFaqPreview() {
   const [openId, setOpenId] = useState<string | null>(
-    previewItems[0]?.id ?? null
+    HOME_FAQ_PREVIEW_ITEMS[0]?.id ?? null
   );
 
   return (
     <div className="divide-y divide-[var(--border-hairline)] rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-card)]">
-      {previewItems.map((item) => {
+      {HOME_FAQ_PREVIEW_ITEMS.map((item) => {
         const isOpen = openId === item.id;
         return (
           <div key={item.id}>
-            <h3>
-              <button
-                type="button"
-                onClick={() => setOpenId(isOpen ? null : item.id)}
-                aria-expanded={isOpen}
-                aria-controls={`home-faq-${item.id}`}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--bg-raised)]/40 sm:px-6"
-              >
-                <span>{item.question}</span>
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 ${
-                    isOpen ? "rotate-180 text-[var(--accent)]" : ""
-                  }`}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-              </button>
-            </h3>
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => setOpenId(isOpen ? null : item.id)}
+              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[var(--bg-raised)]/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent)]"
+            >
+              <span className="flex items-baseline gap-3">
+                <span className="font-mono text-[12px] tabular-nums text-[var(--text-muted)]">
+                  {String(item.number).padStart(2, "0")}
+                </span>
+                <span className="text-[16px] font-medium text-[var(--text-primary)]">
+                  {item.question}
+                </span>
+              </span>
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 ${
+                  isOpen ? "rotate-180 text-[var(--accent)]" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
             {isOpen && (
-              <div
-                id={`home-faq-${item.id}`}
-                className="border-t border-[var(--border-hairline)] bg-[var(--bg-page)]/60 px-5 py-4 text-[14px] leading-6 text-[var(--text-secondary)] sm:px-6"
-              >
+              <div className="px-6 pb-5 pl-14 text-[14.5px] leading-6 text-[var(--text-secondary)]">
                 {item.answer}
               </div>
             )}

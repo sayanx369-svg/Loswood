@@ -20,7 +20,7 @@ export default function ServicesPage() {
         eyebrow="Services & Process"
         title="Focused engineering across four disciplines"
         description="Every service is scoped around real business outcomes, transparent INR packages, and clear domain and code ownership."
-        meta="Starting from ₹14,999 · 14-step transparent delivery"
+        meta="Starting from ₹999 · 14-step transparent delivery"
       />
 
       <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-card)]">

@@ -12,10 +12,12 @@ import {
 import { HeroBlueprint } from "@/components/HeroBlueprint";
 import { SectionIndex } from "@/components/SectionIndex";
 import { BrandMark } from "@/components/BrandMark";
+import { SocialConnectShowcase } from "@/components/SocialConnectShowcase";
 import {
   HomeFaqPreview,
   HomePortfolioShowcase,
 } from "@/components/HomeShowcase";
+import { PORTFOLIO_ENTRIES } from "@/lib/portfolio";
 import { SERVICES } from "@/lib/services";
 import { AGENCY_PACKAGES } from "@/lib/pricing";
 import { OWNERSHIP_TRANSPARENCY, SITE } from "@/lib/site";
@@ -38,7 +40,7 @@ const WHY_LOSEWOOD = [
     index: "02",
     title: "Transparent INR packages",
     detail:
-      "Clear starting packages from ₹14,999 with explicit revision rounds, itemized exclusions, and zero hidden renewal markups.",
+      "Clear starting packages from ₹999 with explicit revision rounds, itemized exclusions, and zero hidden renewal markups.",
   },
   {
     index: "03",
@@ -122,7 +124,7 @@ export default function HomePage() {
               service teams launch custom Next.js websites, online stores, and
               practical enquiry automations—with honest INR pricing starting at{" "}
               <span className="font-mono font-medium text-[var(--text-primary)] tabular-nums">
-                ₹14,999
+                ₹999
               </span>
               .
             </p>
@@ -212,7 +214,7 @@ export default function HomePage() {
               href="/portfolio"
               className="inline-flex w-fit items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)]"
             >
-              Explore all 8 portfolio entries
+              Explore all {PORTFOLIO_ENTRIES.length} portfolio entries
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
@@ -456,13 +458,20 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Social Connect Showcase */}
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-card)] py-14 lg:py-20">
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <SocialConnectShowcase compact heading="Follow & connect on Instagram" />
+        </div>
+      </section>
+
       {/* Final Conversion Section */}
       <section className="bg-[var(--bg-page)] py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-dark)] px-6 py-12 text-[var(--bg-page)] sm:px-10 lg:px-12 lg:py-16">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-8">
-                <BrandMark variant="horizontal" tone="dark" href={null} />
+                <BrandMark variant="horizontal" tone="dark" showSubtitle href={null} />
                 <h2 className="mt-6 font-serif text-[34px] leading-[1.08] tracking-[-0.02em] sm:text-[44px]">
                   Ready to build a website your customers actually trust
                 </h2>

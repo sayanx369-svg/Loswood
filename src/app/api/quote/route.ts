@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { dispatchEnquiryEmails } from "@/lib/email";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import {
   checkSpamSignals,
@@ -95,6 +96,31 @@ export async function POST(request: Request) {
       }
     }
 
+    const emailResult = await dispatchEnquiryEmails({
+      kind: "quote",
+      referenceId,
+      customerName: record.name,
+      customerEmail: record.email,
+      subjectSummary: `${record.selectedPackage ?? "Custom Scope"} (${record.estimatedRangeInr ?? record.budget})`,
+      bodyText: [
+        `Reference: ${referenceId}`,
+        `Submitted: ${submittedAt}`,
+        `Name: ${record.name}`,
+        `Email: ${record.email}`,
+        record.company ? `Company: ${record.company}` : null,
+        record.websiteUrl ? `Website: ${record.websiteUrl}` : null,
+        `Package: ${record.selectedPackage ?? "Custom"}`,
+        `Estimated INR Range: ${record.estimatedRangeInr ?? record.budget}`,
+        `Timeline: ${record.timeline}`,
+        `Services: ${record.services.join(", ")}`,
+        "",
+        "Requirements Summary:",
+        record.summary,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    });
+
     console.info("[Losewood Quote] Project enquiry received:", {
       referenceId,
       selectedPackage: record.selectedPackage,
@@ -102,6 +128,8 @@ export async function POST(request: Request) {
       estimatedRangeInr: record.estimatedRangeInr,
       budget: record.budget,
       submittedAt,
+      emailDelivered: emailResult.delivered,
+      notificationTarget: emailResult.recipient,
     });
 
     return NextResponse.json(
@@ -109,8 +137,11 @@ export async function POST(request: Request) {
         ok: true,
         referenceId,
         submittedAt,
-        message:
-          "Project enquiry received. We will send a written acknowledgement and follow-up within 1 business day (Mon–Sat, IST).",
+        emailDelivered: emailResult.delivered,
+        supportEmail: emailResult.recipient,
+        message: emailResult.delivered
+          ? "Project enquiry received and emailed cleanly to hellolosewood@gmail.com."
+          : "Project enquiry logged with your reference ID. Automated email delivery awaits email provider configuration (you may also email hellolosewood@gmail.com).",
       },
       { status: 201 }
     );
@@ -119,7 +150,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         message:
-          "An unexpected server error occurred. Please email hello@losewood.store directly.",
+          "An unexpected server error occurred. Please email hellolosewood@gmail.com directly.",
       },
       { status: 500 }
     );

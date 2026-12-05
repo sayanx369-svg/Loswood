@@ -42,7 +42,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
         number: 4,
         question: "Can I hire Losewood if I have a small business?",
         answer:
-          "Yes. Our Basic Business Website package starts at ₹14,999 specifically so local businesses, clinics, cafes, and solo founders can get a fast, custom-built site without agency bloat.",
+          "Yes. Our Basic Business Website package starts at ₹999 (Launch Offer, normally ₹5,600) specifically so local businesses, clinics, cafes, and solo founders can get a fast, custom-built site without agency bloat.",
       },
       {
         id: "how-to-start",
@@ -69,7 +69,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
         number: 7,
         question: "How much does a website cost?",
         answer:
-          "Starting packages in INR are ₹14,999 for a Basic Business Website (1–5 pages), ₹29,999 for a Professional Business Website (6–10 pages), ₹54,999 for a Premium Business Website (10–18 pages), ₹64,999 for an E-commerce Website, and ₹24,999 for a Custom AI Automation project.",
+          "Starting Launch Offer packages in INR are ₹999 for a Basic Business Website (1–5 pages), ₹4,999 for a Professional Business Website (6–10 pages), ₹9,999 for a Premium Business Website (10–18 pages), ₹14,999 for an E-commerce Website, and ₹5,999 for a Custom AI Automation project.",
       },
       {
         id: "included-in-package",
@@ -262,7 +262,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
         number: 32,
         question: "Can you build an online store?",
         answer:
-          "Yes. Our E-commerce Website package (starting at ₹64,999) covers custom product catalogs, variant selection, shopping cart flows, and order notifications.",
+          "Yes. Our E-commerce Website package (starting at ₹14,999) covers custom product catalogs, variant selection, shopping cart flows, and order notifications.",
       },
       {
         id: "book-appointments",
@@ -317,7 +317,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
         number: 39,
         question: "Do you provide technical support?",
         answer:
-          "Yes. You can reach us via email at hello@losewood.store for technical questions, hosting guidance, or post-launch changes.",
+          "Yes. You can reach us via email at hellolosewood@gmail.com for technical questions, hosting guidance, or post-launch changes.",
       },
       {
         id: "future-updates",
@@ -358,7 +358,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
         number: 44,
         question: "Can you automate business workflows?",
         answer:
-          "Yes. Our Custom AI Automation projects (starting at ₹24,999) connect forms, email, Google Sheets, CRMs, and webhook pipelines (including n8n-compatible architectures) to reduce repetitive manual copying and sorting.",
+          "Yes. Our Custom AI Automation projects (starting at ₹5,999) connect forms, email, Google Sheets, CRMs, and webhook pipelines (including n8n-compatible architectures) to reduce repetitive manual copying and sorting.",
       },
       {
         id: "ai-customer-conversations",

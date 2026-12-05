@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Losewood — Custom Websites, Storefronts & Practical AI Automation";
+  "Losewood — Digital Experiences. Crafted with Purpose.";
 export const size = {
   width: 1200,
   height: 630,
@@ -18,10 +18,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#f7f4ee",
-          color: "#1f1b16",
+          backgroundColor: "#171411",
+          color: "#F5EFE6",
           padding: "64px 72px",
-          border: "1px solid rgba(31,27,22,0.12)",
+          border: "1px solid rgba(215, 190, 157, 0.16)",
         }}
       >
         <div
@@ -32,50 +32,61 @@ export default function OpenGraphImage() {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
             <svg
-              width="52"
-              height="52"
-              viewBox="0 0 64 64"
+              width="62"
+              height="62"
+              viewBox="0 0 80 80"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <rect
-                x="4"
-                y="4"
-                width="56"
-                height="56"
-                rx="12"
-                fill="#f7f4ee"
-                stroke="#1f1b16"
-                strokeWidth="3"
-              />
-              <path d="M16 14H26V38H48V48H16V14Z" fill="#1f1b16" />
+              <defs>
+                <linearGradient
+                  id="og-champagne"
+                  x1="12"
+                  y1="11"
+                  x2="67"
+                  y2="67"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#F2E7D6" />
+                  <stop offset="55%" stopColor="#D7BE9D" />
+                  <stop offset="100%" stopColor="#B69370" />
+                </linearGradient>
+              </defs>
               <path
-                d="M32 14H48V30H39V23H32V14Z"
-                fill="#1f1b16"
-                fillOpacity="0.22"
+                d="M12 11C23.5 19.5 31 31.5 27.5 43.5C24.5 52.5 17.5 58 12 61.5V11Z"
+                fill="url(#og-champagne)"
               />
-              <rect x="32" y="24" width="10" height="10" rx="2" fill="#a23f1c" />
+              <path
+                d="M17.5 57.5C25.5 42.5 41.5 37.5 64 37.5C61 46.5 49.5 49.5 33 50.5C25.5 51 20.5 53.5 17.5 57.5Z"
+                fill="url(#og-champagne)"
+              />
+              <path
+                d="M12 67H42C55.5 67 64 59.2 66.5 48C54 51.8 39 51.8 23.5 58.2C18.5 60.4 14.5 63.2 12 67Z"
+                fill="url(#og-champagne)"
+              />
             </svg>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span
                 style={{
-                  fontSize: "24px",
-                  fontWeight: 600,
-                  letterSpacing: "0.08em",
+                  fontSize: "34px",
+                  fontWeight: 400,
+                  letterSpacing: "-0.02em",
+                  color: "#F5EFE6",
                 }}
               >
-                LOSEWOOD
+                Losewood
               </span>
               <span
                 style={{
                   fontSize: "13px",
-                  color: "#5e554a",
-                  letterSpacing: "0.06em",
+                  color: "#B9A996",
+                  letterSpacing: "0.08em",
+                  marginTop: "4px",
                 }}
               >
-                DIGITAL STUDIO · LOSEWOOD.STORE
+                Digital Experiences. Crafted with Purpose.
               </span>
             </div>
           </div>
@@ -87,9 +98,10 @@ export default function OpenGraphImage() {
               gap: "10px",
               padding: "10px 18px",
               borderRadius: "8px",
-              backgroundColor: "#efe9df",
+              border: "1px solid rgba(215, 190, 157, 0.25)",
+              backgroundColor: "rgba(255, 255, 255, 0.04)",
               fontSize: "15px",
-              color: "#1f1b16",
+              color: "#D7BE9D",
             }}
           >
             <span
@@ -97,21 +109,21 @@ export default function OpenGraphImage() {
                 width: "8px",
                 height: "8px",
                 borderRadius: "9999px",
-                backgroundColor: "#a23f1c",
+                backgroundColor: "#D7BE9D",
               }}
             />
-            <span>Packages from ₹14,999</span>
+            <span>Packages from ₹999</span>
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", maxWidth: "920px" }}>
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: "940px" }}>
           <div
             style={{
-              fontSize: "62px",
+              fontSize: "58px",
               lineHeight: 1.08,
               letterSpacing: "-0.025em",
-              fontWeight: 500,
-              color: "#1f1b16",
+              fontWeight: 400,
+              color: "#F5EFE6",
             }}
           >
             Websites, storefronts, and practical AI workflows built to hold up
@@ -119,13 +131,13 @@ export default function OpenGraphImage() {
           <div
             style={{
               marginTop: "22px",
-              fontSize: "24px",
+              fontSize: "23px",
               lineHeight: 1.45,
-              color: "#5e554a",
+              color: "#B9A996",
             }}
           >
-            Custom Next.js websites, e-commerce stores, WhatsApp &amp; enquiry
-            automation, and dependable maintenance for growing businesses.
+            Custom Next.js websites, e-commerce stores, workflow automation, and
+            dependable maintenance for growing businesses.
           </div>
         </div>
 
@@ -134,15 +146,15 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(31,27,22,0.14)",
+            borderTop: "1px solid rgba(215, 190, 157, 0.16)",
             paddingTop: "24px",
             fontSize: "16px",
-            color: "#5e554a",
+            color: "#D4C7B7",
           }}
         >
-          <span>Basic · Professional · Premium · E-commerce · AI Automation</span>
-          <span style={{ color: "#a23f1c", fontWeight: 600 }}>
-            hello@losewood.store
+          <span>losewood.store · Basic · Professional · Premium · E-commerce · AI</span>
+          <span style={{ color: "#D7BE9D", fontWeight: 500 }}>
+            hellolosewood@gmail.com
           </span>
         </div>
       </div>

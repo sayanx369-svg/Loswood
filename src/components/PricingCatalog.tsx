@@ -83,10 +83,20 @@ export function PricingCatalog() {
                   {pkg.name}
                 </h2>
 
-                <div className="mt-4 flex items-baseline gap-2 border-b border-[var(--border-hairline)] pb-4">
+                <div className="mt-4 flex flex-wrap items-baseline gap-2.5 border-b border-[var(--border-hairline)] pb-4">
+                  {pkg.originalPriceLabel && (
+                    <span className="font-mono text-[16px] text-[var(--text-muted)] line-through tabular-nums">
+                      {pkg.originalPriceLabel}
+                    </span>
+                  )}
                   <span className="font-mono text-[32px] font-medium leading-none tabular-nums text-[var(--text-primary)]">
                     {pkg.priceLabel}
                   </span>
+                  {pkg.originalPriceLabel && (
+                    <span className="rounded bg-[var(--accent)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent-ink)]">
+                      Offer
+                    </span>
+                  )}
                   <span className="font-mono text-[12px] text-[var(--text-muted)]">
                     starting (INR)
                   </span>

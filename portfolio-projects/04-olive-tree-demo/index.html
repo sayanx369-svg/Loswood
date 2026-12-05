@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olive Tree Bakery &amp; Cafe — Concept Demo | Siliguri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #14110e;
+      --surface: #1d1814;
+      --raised: #27201a;
+      --cream: #f5ede0;
+      --muted: #b0a495;
+      --gold: #d69c57;
+      --hairline: rgba(245, 237, 224, 0.11);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+    .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(20, 17, 14, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav-inner {
+      height: 68px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--cream); text-decoration: none; }
+    .brand span { color: var(--gold); }
+    nav { display: flex; gap: 28px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.18s var(--ease); }
+    nav a:hover { color: var(--cream); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 44px; padding: 0 20px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: transform 0.15s var(--ease), background-color 0.15s var(--ease);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--gold); color: #14110e; }
+    .btn-primary:hover { background: #e3ad6b; }
+    .btn-secondary { background: var(--surface); color: var(--cream); border: 1px solid var(--hairline); }
+    .btn-secondary:hover { border-color: rgba(214, 156, 87, 0.5); }
+
+    /* Hero */
+    .hero { padding: 72px 0 64px; border-bottom: 1px solid var(--hairline); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--gold); letter-spacing: 0.04em;
+      padding: 6px 12px; border-radius: 6px; background: var(--surface); border: 1px solid var(--hairline);
+    }
+    .split-line { overflow: hidden; display: block; }
+    .split-line > span {
+      display: block;
+      animation: riseUp 0.75s var(--ease) both;
+    }
+    .split-line:nth-child(2) > span { animation-delay: 0.1s; }
+    @keyframes riseUp {
+      from { transform: translateY(105%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    h1 {
+      margin-top: 20px;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+      max-width: 820px;
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      margin-top: 20px; max-width: 520px; font-size: 17px; line-height: 1.6; color: var(--muted);
+    }
+    .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Menu Grid */
+    section { padding: 64px 0; border-bottom: 1px solid var(--hairline); }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 500; letter-spacing: -0.025em; }
+    .grid { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .card h3 { font-size: 17px; font-weight: 600; }
+    .price { font-size: 15px; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .card p { font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .tag { font-size: 11px; color: var(--gold); letter-spacing: 0.04em; }
+
+    /* Custom Cake Order Builder */
+    .builder {
+      margin-top: 32px; background: var(--surface); border: 1px solid var(--hairline);
+      border-radius: 16px; padding: 28px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .field select, .field input {
+      width: 100%; height: 42px; border-radius: 8px; border: 1px solid var(--hairline);
+      background: var(--bg); color: var(--cream); padding: 0 12px; font-size: 14px;
+    }
+    .summary-box {
+      background: var(--bg); border: 1px solid var(--hairline); border-radius: 12px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .total-figure { font-size: 28px; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+    footer { padding: 36px 0; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 768px) {
+      nav a.hide-sm { display: none; }
+      .builder { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .split-line > span { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">OLIVE TREE <span>·</span></a>
+      <nav>
+        <a href="#menu" class="hide-sm">Daily Bake</a>
+        <a href="#cake-builder" class="hide-sm">Custom Cakes</a>
+        <a href="#cake-builder" class="btn btn-primary" style="height:36px;padding:0 14px;">Order Cake</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Siliguri Concept Demo · Bakery &amp; Cafe</span>
+        <h1 class="serif">
+          <span class="split-line"><span>Artisanal Bakes,</span></span>
+          <span class="split-line"><span><em>Custom</em> Celebrations.</span></span>
+        </h1>
+        <p class="hero-sub">
+          Freshly baked sourdough, European pastries, and custom celebration cakes in Siliguri — built so customers can browse and order directly without aggregator commissions.
+        </p>
+        <div class="hero-actions">
+          <a href="#cake-builder" class="btn btn-primary">Build a Custom Cake</a>
+          <a href="#menu" class="btn btn-secondary">Explore Daily Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">SIGNATURE SELECTION</span>
+            <h2 class="serif">Fresh From the Siliguri Oven</h2>
+          </div>
+          <span style="font-size:13px;color:var(--muted);">Demonstration menu &amp; INR pricing</span>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="card-top"><h3>Belgian Truffle Cake</h3><span class="price">₹1,199</span></div>
+              <p style="margin-top:8px;">Rich dark chocolate sponge layered with silky ganache. Available in 500g, 1kg, and 2kg.</p>
+            </div>
+            <span class="tag">Bestseller · Customisable</span>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top"><h3>Country Sourdough Loaf</h3><span class="price">₹240</span></div>
+              <p style="margin-top:8px;">Slow-fermented 24-hour crusted loaf baked fresh every morning.</p>
+            </div>
+            <span class="tag">Daily Bake</span>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top"><h3>Butter Croissant &amp; Latte</h3><span class="price">₹299</span></div>
+              <p style="margin-top:8px;">Flaky laminated French-style croissant paired with freshly pulled espresso.</p>
+            </div>
+            <span class="tag">Morning Combo</span>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top"><h3>Wood-Fired Margherita</h3><span class="price">₹389</span></div>
+              <p style="margin-top:8px;">Hand-stretched dough, San Marzano style tomato sauce, mozzarella, and basil.</p>
+            </div>
+            <span class="tag">Continental</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cake-builder">
+      <div class="container">
+        <span class="tag">DIRECT ORDER DEMO</span>
+        <h2 class="serif">Custom Celebration Cake Estimator</h2>
+        <div class="builder">
+          <div>
+            <div class="field">
+              <label for="flavour">Flavour</label>
+              <select id="flavour">
+                <option value="950">Classic Vanilla Bean (Base ₹950)</option>
+                <option value="1199" selected>Belgian Dark Truffle (Base ₹1,199)</option>
+                <option value="1299">Red Velvet Cream Cheese (Base ₹1,299)</option>
+                <option value="1399">Hazelnut Praline Crunch (Base ₹1,399)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="weight">Weight</label>
+              <select id="weight">
+                <option value="1">500g (1×)</option>
+                <option value="1.8" selected>1 kg (1.8×)</option>
+                <option value="3.2">2 kg (3.2×)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Message on Cake</label>
+              <input id="message" type="text" placeholder="Happy Birthday!" />
+            </div>
+          </div>
+          <div class="summary-box">
+            <div>
+              <span class="tag">ESTIMATED DIRECT PRICE</span>
+              <div id="total" class="total-figure" style="margin-top:6px;">₹2,158</div>
+              <p id="summaryText" style="margin-top:8px;font-size:13px;color:var(--muted);">
+                1 kg Belgian Dark Truffle — zero aggregator commission.
+              </p>
+            </div>
+            <button type="button" id="sendBtn" class="btn btn-primary" style="width:100%;">
+              Preview WhatsApp Order Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px;">
+      <span>Olive Tree Bakery &amp; Cafe — Concept Demo</span>
+      <span>Designed by Losewood Digital Agency</span>
+    </div>
+  </footer>
+
+  <script>
+    const flavour = document.getElementById("flavour");
+    const weight = document.getElementById("weight");
+    const message = document.getElementById("message");
+    const totalEl = document.getElementById("total");
+    const summaryEl = document.getElementById("summaryText");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function updateEstimate() {
+      const base = Number(flavour.value);
+      const mult = Number(weight.value);
+      const price = Math.round(base * mult);
+      const fText = flavour.options[flavour.selectedIndex].text.split(" (")[0];
+      const wText = weight.options[weight.selectedIndex].text.split(" (")[0];
+      totalEl.textContent = "₹" + price.toLocaleString("en-IN");
+      summaryEl.textContent = `${wText} ${fText} — zero aggregator commission.`;
+    }
+    flavour.addEventListener("change", updateEstimate);
+    weight.addEventListener("change", updateEstimate);
+    sendBtn.addEventListener("click", () => {
+      const msg = message.value.trim() || "None";
+      alert(`Demo Order Summary:\n${summaryEl.textContent}\nCake Message: ${msg}\nEstimated Total: ${totalEl.textContent}`);
+    });
+    updateEstimate();
+  </script>
+</body>
+</html>

@@ -15,8 +15,8 @@ import {
 
 const TOPICS = [
   "General agency enquiry",
-  "Basic or Professional Website (₹14,999 – ₹29,999)",
-  "Premium or E-commerce Storefront (₹54,999 – ₹64,999+)",
+  "Basic or Professional Website (₹999 – ₹4,999)",
+  "Premium or E-commerce Storefront (₹9,999 – ₹14,999+)",
   "AI Business Automation",
   "Website Maintenance Plan",
   "Domain, hosting, or technical question",
@@ -103,7 +103,7 @@ export function ContactForm() {
       });
     } catch {
       setServerError(
-        "Network error while sending your message. Please try again or email hello@losewood.store."
+        "Network error while sending your message. Please try again or email hellolosewood@gmail.com."
       );
     } finally {
       setIsSubmitting(false);

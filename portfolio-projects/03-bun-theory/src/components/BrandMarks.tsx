@@ -28,7 +28,7 @@ export function BunTheoryLogo({ compact = false }: { compact?: boolean }) {
           BUN THEORY
         </span>
         {!compact && (
-          <span className="font-mono text-[10px] tracking-[0.04em] text-[#A6A6A6]">
+          <span className="hidden font-mono text-[10px] tracking-[0.04em] text-[#A6A6A6] sm:block">
             Burgers, Reimagined
           </span>
         )}

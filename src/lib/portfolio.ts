@@ -25,6 +25,11 @@ export type PortfolioKind =
   | "Concept Demonstration"
   | "Internal Reference System";
 
+export type PortfolioStatus =
+  | "Live Production"
+  | "Concept Project · Deployed"
+  | "Internal Reference";
+
 export interface MockupTheme {
   surface: string;
   card: string;
@@ -34,22 +39,43 @@ export interface MockupTheme {
   accentText: string;
 }
 
+export interface PortfolioScreenshots {
+  desktop: string;
+  desktopSecondary?: string;
+  mobile: string;
+  cover?: string;
+}
+
 export interface PortfolioEntry {
+  id: string;
   index: string;
   slug: string;
+  liveHref?: string;
   title: string;
   kind: PortfolioKind;
+  projectType: PortfolioKind;
+  status: PortfolioStatus;
+  featured?: boolean;
   category: PortfolioCategory;
+  displayCategory: string;
+  positioning: string;
   serviceSlug: ServiceSlug;
   recommendedPackageId: PackageId;
   year: string;
   domainOrLabel: string;
   summary: string;
-  objective: string;
-  featuresDelivered: readonly string[];
+  description: string;
+  projectObjective: string;
+  businessChallenge: string;
+  designDirection: string;
+  features: readonly string[];
   architectureNotes: readonly string[];
   technologies: readonly string[];
-  liveHref?: string;
+  idealBusinesses: readonly string[];
+  thumbnail?: string;
+  screenshots?: PortfolioScreenshots;
+  demoUrl?: string;
+  simulationDisclosure?: string;
   mockup: {
     brandName: string;
     urlDisplay: string;
@@ -65,435 +91,268 @@ export interface PortfolioEntry {
 
 export const PORTFOLIO_ENTRIES: readonly PortfolioEntry[] = [
   {
+    id: "ember-and-oak",
     index: "01",
-    slug: "losewood-agency-platform",
-    title: "Losewood Agency Platform",
-    kind: "Live Agency Build",
-    category: "Business Websites",
-    serviceSlug: "website-development",
-    recommendedPackageId: "premium-business",
-    year: "2026",
-    domainOrLabel: "losewood.store · Live Platform",
-    summary:
-      "Losewood's own public website built in Next.js 16 App Router with Warm Stone Paper editorial typography, interactive INR package scoping, 45-question FAQ library, and spam-protected enquiry endpoints.",
-    objective:
-      "Communicate capabilities, transparent Indian-market INR pricing, and technical craft without generic agency templates or fabricated proof.",
-    featuresDelivered: [
-      "Custom Warm Stone Paper design system and vector brand suite",
-      "Interactive INR scope estimator and 5-package comparison",
-      "45-question categorized FAQ accordion with live search",
-      "Server-validated contact & quote APIs with honeypot & rate limiting",
-    ],
-    architectureNotes: [
-      "Prerendered with Next.js 16 Cache Components and Partial Prefetching.",
-      "Custom dynamic Open Graph image generation via next/og.",
-      "Zero external tracking bloat; WCAG AA contrast and keyboard focus verification.",
-    ],
-    technologies: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "Vercel"],
-    liveHref: "/",
-    mockup: {
-      brandName: "LOSEWOOD",
-      urlDisplay: "losewood.store",
-      heroHeadline: "Websites, storefronts, and workflows built to hold up",
-      heroSubhead:
-        "Transparent INR packages from ₹14,999 with direct studio execution.",
-      primaryAction: "Start a Project",
-      secondaryAction: "View Pricing",
-      theme: {
-        surface: "#f7f4ee",
-        card: "#fdfbf7",
-        ink: "#1f1b16",
-        muted: "#5e554a",
-        accent: "#a23f1c",
-        accentText: "#fdfbf7",
-      },
-      highlights: [
-        { title: "Basic Business Site", meta: "1–5 pages · 7–10 days", badge: "₹14,999" },
-        { title: "Professional Site", meta: "6–10 pages · 2–3 weeks", badge: "₹29,999" },
-        { title: "E-commerce Store", meta: "Catalog + cart · 4–6 weeks", badge: "₹64,999" },
-      ],
-      mobileHighlight: {
-        label: "Estimated scope",
-        value: "₹29,999 · 2–3 weeks",
-        cta: "Request Proposal",
-      },
-    },
-  },
-  {
-    index: "02",
-    slug: "kesar-hearth-bistro",
-    title: "Kesar & Hearth Bistro",
+    slug: "the-ember-and-oak",
+    liveHref: "https://loswood-8c6o.vercel.app/",
+    demoUrl: "https://loswood-8c6o.vercel.app/",
+    title: "The Ember & Oak",
     kind: "Concept Demonstration",
+    projectType: "Concept Demonstration",
+    status: "Concept Project · Deployed",
+    featured: true,
     category: "Restaurant & Cafe",
+    displayCategory: "Restaurant & Cafe",
+    positioning: "A luxury specialty coffee house website concept",
     serviceSlug: "website-development",
     recommendedPackageId: "professional-business",
     year: "2026",
-    domainOrLabel: "Concept Demonstration · Hospitality",
+    domainOrLabel: "Concept Demonstration · Siliguri, West Bengal",
     summary:
-      "A mobile-first restaurant & cafe concept website designed to replace slow PDF menus with fast filterable dishes, instant table-booking requests, and one-tap Google Maps directions.",
-    objective:
-      "Help neighborhood cafes and dining rooms convert phone visitors into table reservations and WhatsApp group bookings without third-party aggregator commissions.",
-    featuresDelivered: [
-      "Fast filterable dining & seasonal coffee menu (veg/vegan/allergen tags)",
-      "Table reservation & private dining enquiry workflow",
-      "Embedded Google Maps location card & opening hours",
-      "Direct WhatsApp quick-booking button for mobile diners",
+      "An immersive digital experience created for specialty coffee houses and boutique cafés. The design combines premium visual storytelling, an interactive menu experience, curated photography, and reservation enquiry features to help hospitality brands create a stronger online presence.",
+    description:
+      "An immersive digital experience created for specialty coffee houses and boutique cafés. The design combines premium visual storytelling, an interactive menu experience, curated photography, and reservation enquiry features to help hospitality brands create a stronger online presence.",
+    projectObjective:
+      "Demonstrate how a café can transform its digital presence into a premium customer experience.",
+    businessChallenge:
+      "Independent cafés often rely on cluttered PDF menus and static social profiles that fail to convey atmosphere, seasonal pours, or effortless table reservation enquiries on mobile phones.",
+    designDirection:
+      "Warm midnight espresso (#17120F) and deep coffee surfaces (#291C16) illuminated by burnished amber (#C68B52) accents, editorial Cormorant Garamond serif display headlines, subtle Motion scroll parallax, and a Three.js interactive 3D coffee bean centerpiece.",
+    features: [
+      "Premium café branding and visual identity",
+      "Interactive 5-category menu experience (19 items in INR)",
+      "Brand storytelling & three signature tasting sessions",
+      "Asymmetric gallery with lightbox photography viewer",
+      "Table reservation enquiry interface with date & hours validation",
+      "Responsive desktop and mobile layouts",
     ],
     architectureNotes: [
-      "Eliminates heavy PDF downloads on 4G mobile networks.",
-      "Menu items structured in typed JSON so prices update cleanly in minutes.",
-      "LocalBusiness & Restaurant JSON-LD schema prepared for local search.",
+      "Standalone Next.js 16 App Router project with Three.js WebGL roast medallion and reduced-motion SVG fallback.",
+      "Reservation and contact forms are interactive portfolio demonstrations with zero external booking backend.",
+      "Optimized static media assets stored locally with responsive sizing.",
     ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Google Maps Embed"],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Motion",
+      "Three.js",
+    ],
+    idealBusinesses: [
+      "Specialty coffee shops",
+      "Independent cafés",
+      "Artisan bakeries",
+      "Boutique coffee houses",
+      "Hospitality brands",
+    ],
+    thumbnail: "/images/portfolio/ember-and-oak/desktop-hero.png",
+    screenshots: {
+      desktop: "/images/portfolio/ember-and-oak/desktop-hero.png",
+      desktopSecondary: "/images/portfolio/ember-and-oak/desktop-menu.png",
+      mobile: "/images/portfolio/ember-and-oak/mobile.png",
+      cover: "/images/portfolio/ember-and-oak/cover.jpg",
+    },
     mockup: {
-      brandName: "Kesar & Hearth",
-      urlDisplay: "concept · kesarhearth.in",
-      heroHeadline: "Wood-fired seasonal plates & single-estate filter coffee",
+      brandName: "THE EMBER & OAK",
+      urlDisplay: "concept · the-ember-and-oak",
+      heroHeadline: "A Ritual Worth Slowing Down For.",
       heroSubhead:
-        "Daily kitchen hours 12:00 PM – 11:00 PM · Indiranagar dining room.",
-      primaryAction: "Reserve a Table",
-      secondaryAction: "Browse Menu",
+        "Luxury specialty coffee house concept · Siliguri, West Bengal.",
+      primaryAction: "Explore Our Menu",
+      secondaryAction: "Reserve a Table",
       theme: {
-        surface: "#f6efe6",
-        card: "#fffcf8",
-        ink: "#231a14",
-        muted: "#6b5a4d",
-        accent: "#9e3b1f",
-        accentText: "#fffcf8",
+        surface: "#17120F",
+        card: "#291C16",
+        ink: "#F4E9DA",
+        muted: "#B9A895",
+        accent: "#C68B52",
+        accentText: "#17120F",
       },
       highlights: [
-        { title: "Smoked Malai Paneer", meta: "Charred sourdough, herb oil", badge: "₹460" },
-        { title: "Coorg Pour-Over Flight", meta: "Single estate medium roast", badge: "₹320" },
-        { title: "Table for 4 · Tonight", meta: "8:00 PM · Courtyard", badge: "Available" },
+        { title: "Ember Signature Latte", meta: "Signature Drinks · 240 ml", badge: "₹260" },
+        { title: "Orange Espresso Tonic", meta: "Cold Brews · Citrus", badge: "₹250" },
+        { title: "Darjeeling First Flush", meta: "Tea & Infusions · Loose Leaf", badge: "₹180" },
       ],
       mobileHighlight: {
-        label: "Tonight's seating",
-        value: "7:30 PM / 8:30 PM",
-        cta: "WhatsApp Table Request",
+        label: "Opening hours · Demo",
+        value: "8:00 AM – 11:00 PM",
+        cta: "Reserve Demo Table",
       },
     },
   },
   {
-    index: "03",
-    slug: "malabar-spice-pantry",
-    title: "Malabar Spice Pantry",
+    id: "maison-aurelia",
+    index: "02",
+    slug: "maison-aurelia",
+    liveHref: "https://loswood-ipmj.vercel.app/",
+    demoUrl: "https://loswood-ipmj.vercel.app/",
+    title: "Maison Aurelia",
     kind: "Concept Demonstration",
-    category: "Food Business",
-    serviceSlug: "ecommerce-development",
-    recommendedPackageId: "ecommerce-website",
-    year: "2026",
-    domainOrLabel: "Concept Demonstration · Specialty Food",
-    summary:
-      "A direct-to-consumer food business concept showcasing small-batch spice jars, harvest dates, pack-size selectors, and a lightweight WhatsApp/cart order builder.",
-    objective:
-      "Give artisan food makers, bakeries, and cloud kitchens an owned digital storefront with clear shelf-life details, bulk gifting enquiries, and zero marketplace fee erosion.",
-    featuresDelivered: [
-      "Pack-weight variant picker (100g / 250g / 500g) with live price update",
-      "Harvest origin, FSSAI info block, and storage notes per SKU",
-      "Festive corporate hamper & wholesale enquiry form",
-      "Slide-over order bag with clean delivery pin-code check UI",
-    ],
-    architectureNotes: [
-      "Zero-layout-shift product cards sized for consistent mobile grids.",
-      "Pre-wired cart summary structure ready for Razorpay checkout activation.",
-      "Clear separation between retail pack orders and B2B bulk enquiries.",
-    ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Order Cart State"],
-    mockup: {
-      brandName: "Malabar Pantry",
-      urlDisplay: "concept · malabarpantry.in",
-      heroHeadline: "Single-harvest Wayanad spices packed to order",
-      heroSubhead:
-        "Small-batch black pepper, green cardamom, and stone-ground masalas.",
-      primaryAction: "Shop Harvest",
-      secondaryAction: "Bulk Enquiries",
-      theme: {
-        surface: "#f3f2eb",
-        card: "#fbfaf5",
-        ink: "#1c2419",
-        muted: "#576152",
-        accent: "#b45309",
-        accentText: "#fbfaf5",
-      },
-      highlights: [
-        { title: "Tellicherry Pepper 250g", meta: "2026 Harvest · Whole", badge: "₹540" },
-        { title: "Alleppey Turmeric 200g", meta: "High curcumin · Ground", badge: "₹310" },
-        { title: "4-Jar Kitchen Tin", meta: "Gift box ready", badge: "₹1,490" },
-      ],
-      mobileHighlight: {
-        label: "Order bag · 2 items",
-        value: "₹850 + shipping",
-        cta: "Review Bag",
-      },
-    },
-  },
-  {
-    index: "04",
-    slug: "timberline-craft-goods",
-    title: "Timberline Craft Goods",
-    kind: "Concept Demonstration",
-    category: "E-commerce",
-    serviceSlug: "ecommerce-development",
-    recommendedPackageId: "ecommerce-website",
-    year: "2026",
-    domainOrLabel: "Concept Demonstration · Retail Storefront",
-    summary:
-      "An architectural e-commerce storefront concept for handcrafted deskware and home goods, featuring finish swatches, URL-synced catalog filters, and an accessible slide-over cart.",
-    objective:
-      "Show how Indian D2C lifestyle and homeware brands can deliver a high-craft shopping experience that loads fast on mid-range mobile devices.",
-    featuresDelivered: [
-      "Category & material finish filters synced cleanly with URL parameters",
-      "Product detail specification sheet (dimensions, wood finish, care guide)",
-      "Accessible slide-over shopping bag with quantity adjustments",
-      "Structured Product schema markup for search visibility",
-    ],
-    architectureNotes: [
-      "Separates fast frontend catalog browsing from hosted checkout handoff.",
-      "Responsive image pipeline prevents cumulative layout shift during scroll.",
-      "Built for keyboard navigation and screen-reader cart announcements.",
-    ],
-    technologies: ["Next.js App Router", "TypeScript", "Tailwind CSS", "Storefront Pattern"],
-    mockup: {
-      brandName: "TIMBERLINE",
-      urlDisplay: "concept · timberlinegoods.in",
-      heroHeadline: "Solid walnut & brass desk objects for quiet workspaces",
-      heroSubhead:
-        "Made in small batches · Pan-India insured dispatch within 48 hours.",
-      primaryAction: "Browse Catalog",
-      secondaryAction: "Care Guide",
-      theme: {
-        surface: "#f5f1ea",
-        card: "#ffffff",
-        ink: "#1e1b18",
-        muted: "#645d55",
-        accent: "#7c3f23",
-        accentText: "#ffffff",
-      },
-      highlights: [
-        { title: "Walnut Monitor Shelf", meta: "Oiled finish · 90cm", badge: "₹6,400" },
-        { title: "Brass Pen Rest", meta: "Machined solid brass", badge: "₹1,850" },
-        { title: "Modular Desk Tray", meta: "Cork base · 3 sizes", badge: "₹2,200" },
-      ],
-      mobileHighlight: {
-        label: "Walnut Shelf · Oiled",
-        value: "₹6,400 · In stock",
-        cta: "Add to Bag",
-      },
-    },
-  },
-  {
-    index: "05",
-    slug: "ironwood-strength-club",
-    title: "Ironwood Strength Club",
-    kind: "Concept Demonstration",
-    category: "Fitness & Gym",
-    serviceSlug: "website-development",
-    recommendedPackageId: "professional-business",
-    year: "2026",
-    domainOrLabel: "Concept Demonstration · Fitness Studio",
-    summary:
-      "A crisp fitness studio and strength coaching concept featuring weekly batch timetables, transparent membership tiers, coach credentials, and trial-pass booking.",
-    objective:
-      "Replace cluttered gym flyers and broken link-trees with a structured conversion site that turns local search visitors into booked trial assessments.",
-    featuresDelivered: [
-      "Weekly class & open-gym timetable filterable by morning/evening slot",
-      "Transparent monthly and quarterly membership comparison in INR",
-      "Trial session booking form with preferred batch & fitness goal",
-      "Google Maps studio pin + direct WhatsApp trial confirmation",
-    ],
-    architectureNotes: [
-      "High-contrast dark-slate accent panels paired with readable daylight schedules.",
-      "Zero autoplay video banners that stall mobile page loads.",
-      "Lead form validates phone/email and routes straight to coach inbox.",
-    ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Schedule UI"],
-    mockup: {
-      brandName: "IRONWOOD CLUB",
-      urlDisplay: "concept · ironwoodclub.in",
-      heroHeadline: "Coached barbell training & conditioning in small batches",
-      heroSubhead:
-        "Max 10 athletes per coach · Morning & evening sessions Mon–Sat.",
-      primaryAction: "Book Trial Session",
-      secondaryAction: "View Schedule",
-      theme: {
-        surface: "#f2f3f1",
-        card: "#ffffff",
-        ink: "#151916",
-        muted: "#525b54",
-        accent: "#2f5d3a",
-        accentText: "#ffffff",
-      },
-      highlights: [
-        { title: "Foundations Batch", meta: "Mon / Wed / Fri · 7:00 AM", badge: "₹3,500/mo" },
-        { title: "Strength & Conditioning", meta: "6 days · Coach-led", badge: "₹5,200/mo" },
-        { title: "1-on-1 Assessment", meta: "45 min movement screen", badge: "₹600 trial" },
-      ],
-      mobileHighlight: {
-        label: "Next open batch",
-        value: "Tomorrow · 7:00 AM",
-        cta: "Book Trial",
-      },
-    },
-  },
-  {
-    index: "06",
-    slug: "noor-studio-apothecary",
-    title: "Noor Studio & Apothecary",
-    kind: "Concept Demonstration",
-    category: "Beauty & Salon",
-    serviceSlug: "website-development",
-    recommendedPackageId: "professional-business",
-    year: "2026",
-    domainOrLabel: "Concept Demonstration · Salon & Skin Care",
-    summary:
-      "A calm editorial salon & skincare studio concept organized by treatment menu, clear duration/INR pricing, stylist tiers, and appointment request scheduling.",
-    objective:
-      "Help independent salons and skin studios display transparent service menus and capture pre-qualified appointment bookings without manual DM back-and-forth.",
-    featuresDelivered: [
-      "Categorized treatment menu (Hair, Skin, Bridal, Grooming) with durations",
-      "Appointment request form with preferred stylist & time window",
-      "Location directions, parking notes, and hygiene standards section",
-      "WhatsApp quick-booking handoff for repeat clients",
-    ],
-    architectureNotes: [
-      "Warm alabaster palette designed to let studio photography breathe.",
-      "Accessible accordion menu keeps mobile pages scannable without endless scrolling.",
-      "Prepared for optional calendar booking add-on.",
-    ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Booking Enquiry UI"],
-    mockup: {
-      brandName: "Noor Studio",
-      urlDisplay: "concept · noorstudio.in",
-      heroHeadline: "Botanical hair & skin care by appointment",
-      heroSubhead:
-        "Calm private suites · Transparent treatment durations and INR pricing.",
-      primaryAction: "Request Appointment",
-      secondaryAction: "Treatment Menu",
-      theme: {
-        surface: "#f8f4f0",
-        card: "#fffdfb",
-        ink: "#261d19",
-        muted: "#6f5d55",
-        accent: "#9a4a3a",
-        accentText: "#fffdfb",
-      },
-      highlights: [
-        { title: "Precision Cut & Finish", meta: "60 mins · Senior stylist", badge: "₹1,800" },
-        { title: "Barrier Repair Facial", meta: "75 mins · Botanical actives", badge: "₹3,400" },
-        { title: "Bridal Consultation", meta: "45 mins · Custom trial plan", badge: "₹1,200" },
-      ],
-      mobileHighlight: {
-        label: "Weekend slots",
-        value: "Sat 11:30 AM · 3:00 PM",
-        cta: "Request Slot",
-      },
-    },
-  },
-  {
-    index: "07",
-    slug: "aravalli-structural-consultants",
-    title: "Aravalli Structural Consultants",
-    kind: "Concept Demonstration",
-    category: "Business Websites",
+    projectType: "Concept Demonstration",
+    status: "Concept Project · Deployed",
+    featured: true,
+    category: "Restaurant & Cafe",
+    displayCategory: "Restaurant & Hospitality",
+    positioning: "A luxury fine dining restaurant website concept",
     serviceSlug: "website-development",
     recommendedPackageId: "premium-business",
     year: "2026",
-    domainOrLabel: "Concept Demonstration · B2B Engineering Firm",
+    domainOrLabel: "Concept Demonstration · Kolkata, West Bengal",
     summary:
-      "A B2B corporate website concept for a structural engineering consultancy featuring sector capabilities, downloadable credential specs, and tender/RFP enquiry routing.",
-    objective:
-      "Present technical credibility and clear procurement pathways for B2B service firms whose buyers evaluate competence before picking up the phone.",
-    featuresDelivered: [
-      "Sector capability matrix (Commercial, Industrial, Retrofit, Audits)",
-      "Structured project specification archive with filterable disciplines",
-      "RFP / consultation intake form with project-type routing",
-      "Accessible typography and print-ready capability sheets",
+      "A sophisticated restaurant website experience designed for premium dining brands. Featuring elegant editorial layouts, signature menu presentation, chef-led storytelling, private dining experiences, and reservation enquiry interfaces, it demonstrates how a restaurant can communicate exclusivity and quality online.",
+    description:
+      "A sophisticated restaurant website experience designed for premium dining brands. Featuring elegant editorial layouts, signature menu presentation, chef-led storytelling, private dining experiences, and reservation enquiry interfaces, it demonstrates how a restaurant can communicate exclusivity and quality online.",
+    projectObjective:
+      "Demonstrate how a fine-dining restaurant can communicate culinary craft, exclusivity, and private hospitality online while keeping menus and seating enquiries effortless on mobile.",
+    businessChallenge:
+      "Upscale restaurants frequently suffer from slow, dated websites or generic booking widgets that undermine the calm authority and tactile elegance guests experience inside the dining room.",
+    designDirection:
+      "Nocturnal obsidian surfaces (#11100E / #1A1815) paired with burnished bronze accents (#C5A46D), refined ivory serif typography, structured 5-course Chef's Table pacing, and quiet Motion choreography.",
+    features: [
+      "Luxury editorial visual design & custom bronze monogram",
+      "Signature 5-course & 20-item INR menu presentation",
+      "Interactive 5-course Chef's Table tasting journey",
+      "Private dining salon showcase & enquiry workflow",
+      "Reservation enquiry interface with Tuesday–Sunday seating rules",
+      "Immersive gallery & responsive desktop/mobile layouts",
     ],
     architectureNotes: [
-      "Strict tabular layout for technical specifications and certifications.",
-      "Multi-step intake splits tender enquiries from general career queries.",
-      "Built for fast corporate network loading and clean desktop/tablet layout.",
+      "Standalone Next.js 16 App Router build with Cormorant Garamond & Plus Jakarta Sans self-hosted fonts.",
+      "Reservation and private dining forms validate Monday closures and past dates client-side as a demonstration.",
+      "Clearly labeled throughout as a concept demonstration with no real Kolkata street address or live booking backend.",
     ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Structured Forms"],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
+    idealBusinesses: [
+      "Fine dining restaurants",
+      "Luxury restaurants",
+      "Boutique hotels",
+      "Premium hospitality brands",
+      "Private dining venues",
+    ],
+    thumbnail: "/images/portfolio/maison-aurelia/cover.jpg",
+    screenshots: {
+      desktop: "/images/portfolio/maison-aurelia/desktop-menu.png",
+      desktopSecondary: "/images/portfolio/maison-aurelia/cover.jpg",
+      mobile: "/images/portfolio/maison-aurelia/mobile.png",
+      cover: "/images/portfolio/maison-aurelia/private-dining.jpg",
+    },
     mockup: {
-      brandName: "ARAVALLI STRUCTURAL",
-      urlDisplay: "concept · aravallistructural.in",
-      heroHeadline: "Structural engineering & seismic retrofit for commercial builds",
+      brandName: "MAISON AURELIA",
+      urlDisplay: "concept · maison-aurelia",
+      heroHeadline: "An Evening Beyond Ordinary.",
       heroSubhead:
-        "Peer reviews, steel & RCC design, and structural safety audits.",
-      primaryAction: "Submit RFP Brief",
-      secondaryAction: "Capabilities",
+        "Contemporary European fine dining concept · Tuesday–Sunday seatings.",
+      primaryAction: "Discover Our Menu",
+      secondaryAction: "Reserve Your Experience",
       theme: {
-        surface: "#f2f4f7",
-        card: "#ffffff",
-        ink: "#141b24",
-        muted: "#4d5969",
-        accent: "#1e4b7a",
-        accentText: "#ffffff",
+        surface: "#11100E",
+        card: "#1A1815",
+        ink: "#F1EBDD",
+        muted: "#C7BFB0",
+        accent: "#C5A46D",
+        accentText: "#11100E",
       },
       highlights: [
-        { title: "Seismic Retrofit Audits", meta: "IS 1893 compliance reviews", badge: "Sector 01" },
-        { title: "Industrial Steel Frames", meta: "Long-span warehouse specs", badge: "Sector 02" },
-        { title: "Peer Design Review", meta: "Independent verification", badge: "Sector 03" },
+        { title: "The Midnight Wagyu Experience", meta: "Signature Creation · Marbled tenderloin", badge: "₹3,200" },
+        { title: "Seared Scallops", meta: "Starter · Citrus beurre blanc", badge: "₹1,250" },
+        { title: "Chef's Table Tasting", meta: "Courses I–V · Concept Progression", badge: "Tue–Sun" },
       ],
       mobileHighlight: {
-        label: "Tender desk",
-        value: "Response in 1 business day",
-        cta: "Send Brief",
+        label: "Evening seatings · Demo",
+        value: "7:00 PM – 10:30 PM",
+        cta: "Reserve Your Experience",
       },
     },
   },
   {
-    index: "08",
-    slug: "intake-triage-routing-engine",
-    title: "Enquiry Triage & Intake Pipeline",
-    kind: "Internal Reference System",
-    category: "AI Automation",
-    serviceSlug: "ai-automation",
-    recommendedPackageId: "custom-ai-automation",
+    id: "bun-theory",
+    index: "03",
+    slug: "bun-theory",
+    liveHref: "https://03-bun-theory.vercel.app/",
+    demoUrl: "https://03-bun-theory.vercel.app/",
+    title: "Bun Theory",
+    kind: "Concept Demonstration",
+    projectType: "Concept Demonstration",
+    status: "Concept Project · Deployed",
+    featured: true,
+    category: "Food Business",
+    displayCategory: "Food Business & Quick Service Restaurant",
+    positioning: "A modern gourmet burger and food business website concept",
+    serviceSlug: "ecommerce-development",
+    recommendedPackageId: "ecommerce-website",
     year: "2026",
-    domainOrLabel: "Internal Reference System · AI Automation",
+    domainOrLabel: "Concept Demonstration · Siliguri QSR Concept",
     summary:
-      "Losewood's internal TypeScript automation reference that parses incoming website/WhatsApp briefs into typed scopes, flags missing context, and prepares an owner-approved draft reply.",
-    objective:
-      "Demonstrate practical, low-risk AI business automation where structured JSON validation and human review prevent hallucinated pricing or unapproved promises.",
-    featuresDelivered: [
-      "Typed JSON schema classifier mapping raw messages to service packages",
-      "Missing-information detector highlighting questions to ask back",
-      "Human-in-the-loop approval queue before any email/WhatsApp reply sends",
-      "Deterministic fallback routing and webhook retry logging",
+      "A bold digital storefront concept for modern food brands and quick-service restaurants. It combines interactive menu discovery, customizable burger experiences, cart management, promotional offers, and a simulated ordering journey to demonstrate how a food business can create a convenient branded experience online.",
+    description:
+      "A bold digital storefront concept for modern food brands and quick-service restaurants. It combines interactive menu discovery, customizable burger experiences, cart management, promotional offers, and a simulated ordering journey to demonstrate how a food business can create a convenient branded experience online.",
+    projectObjective:
+      "Demonstrate how a quick-service restaurant or food brand can turn hungry mobile visitors into direct online orders through interactive customization and frictionless cart flows.",
+    businessChallenge:
+      "Growing burger kitchens and cloud kitchens lose margin and brand loyalty when customers only know them through third-party delivery aggregators instead of a fast direct ordering storefront.",
+    designDirection:
+      "High-contrast dark-charcoal ground (#0B0B0B / #151515) energized by Theory Yellow accents (#FFD447) and warm cream typography (#F5F0E6), anchored by crisp burger photography and tactile layer controls.",
+    features: [
+      "Interactive 14-item food menu with category filtering & search",
+      "6-layer custom burger builder with live stack preview & INR pricing",
+      "Persistent shopping cart with distinct custom burger configurations",
+      "Promotional code interface & delivery/pickup selection",
+      "Demo checkout validation & 4-stage simulated order tracker",
+      "Responsive mobile ordering experience",
     ],
     architectureNotes: [
-      "Enforces strict schema checks so malformed LLM outputs never hit CRM tables.",
-      "Client-owned API keys isolate token costs and protect zero-training settings.",
-      "Compatible with Vercel serverless routes, Supabase, and n8n webhooks.",
+      "Standalone Next.js 16 App Router project with React 19, TypeScript, Tailwind CSS v4, and Framer Motion.",
+      "Cart state persists cleanly via browser localStorage with promo-code and fee logic.",
+      "Frontend-only simulation: zero live payment gateway or real kitchen dispatch is connected.",
     ],
-    technologies: ["TypeScript", "JSON Schema", "Webhook Queue", "n8n-ready"],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
+    idealBusinesses: [
+      "Burger restaurants",
+      "Food stalls",
+      "Cloud kitchens",
+      "QSR brands",
+      "Takeaway businesses & food startups",
+    ],
+    thumbnail: "/images/portfolio/bun-theory/desktop-hero.png",
+    screenshots: {
+      desktop: "/images/portfolio/bun-theory/desktop-hero.png",
+      desktopSecondary: "/images/portfolio/bun-theory/desktop-builder.png",
+      mobile: "/images/portfolio/bun-theory/mobile.png",
+      cover: "/images/portfolio/bun-theory/cover.jpg",
+    },
+    simulationDisclosure:
+      "Frontend-only demonstration: Bun Theory's cart, promotional codes, checkout validation, and 4-stage order tracker are simulated on the client. No real payment gateway or live restaurant order processing is active.",
     mockup: {
-      brandName: "LOSEWOOD TRIAGE",
-      urlDisplay: "internal · automation/triage",
-      heroHeadline: "Structured lead routing with explicit human sign-off",
-      heroSubhead:
-        "Form & WhatsApp intake → Typed classification → Draft review queue.",
-      primaryAction: "Approve Draft",
-      secondaryAction: "Inspect JSON",
+      brandName: "BUN THEORY",
+      urlDisplay: "concept · bun-theory",
+      heroHeadline: "NOT JUST A BURGER. A WHOLE THEORY.",
+      heroSubhead: "Big flavours. Better ingredients. No ordinary bites.",
+      primaryAction: "Explore the Menu",
+      secondaryAction: "Build Your Burger",
       theme: {
-        surface: "#181614",
-        card: "#221f1c",
-        ink: "#efe9de",
-        muted: "#aba396",
-        accent: "#d96b43",
-        accentText: "#181614",
+        surface: "#0B0B0B",
+        card: "#151515",
+        ink: "#F5F0E6",
+        muted: "#A6A6A6",
+        accent: "#FFD447",
+        accentText: "#0B0B0B",
       },
       highlights: [
-        { title: "Package Match", meta: "Professional Business (₹29,999)", badge: "0.94 conf" },
-        { title: "Detected Needs", meta: "8 pages · WhatsApp · Maps", badge: "Parsed" },
-        { title: "Approval Gate", meta: "Awaiting owner review", badge: "Human check" },
+        { title: "The Theory Classic", meta: "Beef-style · House Signature", badge: "₹249" },
+        { title: "Build Your Burger", meta: "6-Layer Customizer · Live INR", badge: "From ₹179" },
+        { title: "The Big Bang", meta: "Triple-Tier Signature Stack", badge: "₹449" },
       ],
       mobileHighlight: {
-        label: "Queue · 1 pending",
-        value: "Ref #LW-Q-4821",
-        cta: "Review Draft",
+        label: "Demo ordering · 14 items",
+        value: "Custom Builder + Simulated Cart",
+        cta: "Explore Menu",
       },
     },
   },
@@ -502,3 +361,7 @@ export const PORTFOLIO_ENTRIES: readonly PortfolioEntry[] = [
 export function getPortfolioBySlug(slug: string): PortfolioEntry | undefined {
   return PORTFOLIO_ENTRIES.find((entry) => entry.slug === slug);
 }
+
+export const FEATURED_PORTFOLIO_ENTRIES = PORTFOLIO_ENTRIES.filter(
+  (entry) => entry.featured
+);

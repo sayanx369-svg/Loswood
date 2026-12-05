@@ -7,21 +7,25 @@ const MAX_REQUESTS = 5;
 
 const store = new Map<string, RateEntry>();
 
-export function checkRateLimit(clientKey: string): {
+export function checkConfigurableRateLimit(
+  clientKey: string,
+  maxRequests: number,
+  windowMs: number
+): {
   allowed: boolean;
   retryAfterSeconds: number;
 } {
   const now = Date.now();
   const existing = store.get(clientKey);
   const validTimestamps = existing
-    ? existing.timestamps.filter((ts) => now - ts < WINDOW_MS)
+    ? existing.timestamps.filter((ts) => now - ts < windowMs)
     : [];
 
-  if (validTimestamps.length >= MAX_REQUESTS) {
+  if (validTimestamps.length >= maxRequests) {
     const oldest = validTimestamps[0] ?? now;
     const retryAfterSeconds = Math.max(
       1,
-      Math.ceil((WINDOW_MS - (now - oldest)) / 1000)
+      Math.ceil((windowMs - (now - oldest)) / 1000)
     );
     store.set(clientKey, { timestamps: validTimestamps });
     return { allowed: false, retryAfterSeconds };
@@ -30,10 +34,9 @@ export function checkRateLimit(clientKey: string): {
   validTimestamps.push(now);
   store.set(clientKey, { timestamps: validTimestamps });
 
-  // Prevent unbounded map growth across long-lived server instances
   if (store.size > 1000) {
     for (const [key, entry] of store.entries()) {
-      const active = entry.timestamps.filter((ts) => now - ts < WINDOW_MS);
+      const active = entry.timestamps.filter((ts) => now - ts < windowMs);
       if (active.length === 0) {
         store.delete(key);
       }
@@ -41,6 +44,17 @@ export function checkRateLimit(clientKey: string): {
   }
 
   return { allowed: true, retryAfterSeconds: 0 };
+}
+
+export function checkRateLimit(clientKey: string): {
+  allowed: boolean;
+  retryAfterSeconds: number;
+} {
+  return checkConfigurableRateLimit(clientKey, MAX_REQUESTS, WINDOW_MS);
+}
+
+export function resetRateLimitsForTest(): void {
+  store.clear();
 }
 
 export function getClientIp(request: Request): string {

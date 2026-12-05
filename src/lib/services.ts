@@ -33,7 +33,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       "Custom Next.js and TypeScript websites engineered for mobile clarity, WhatsApp enquiries, and local search readiness.",
     description:
       "We design and build fast, reliable business websites from scratch rather than reskinning bloated templates. Every site is tuned for Indian mobile connections, clear customer calls-to-action, and straightforward ownership.",
-    startingPrice: "₹14,999",
+    startingPrice: "₹999",
     timeline: "7 days to 5 weeks",
     idealFor: "Local businesses, clinics, restaurants, consultants, and growing service brands",
     deliverables: [
@@ -49,7 +49,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       heading: "Business website architecture",
       caption: "Built for mobile speed and direct customer enquiries",
       rows: [
-        { label: "Starting package", value: "Basic from ₹14,999" },
+        { label: "Starting package", value: "Basic from ₹999" },
         { label: "Lead capture", value: "Forms + WhatsApp + Maps" },
         { label: "SEO baseline", value: "Metadata, sitemap, schema" },
         { label: "Ownership", value: "Your domain & code repository" },
@@ -65,7 +65,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       "Focused online storefronts with fast catalog browsing, variant selection, and clean checkout architecture.",
     description:
       "Your online store should feel effortless on a budget smartphone without heavy scripts slowing down product pages. We engineer custom storefronts with clear product specs, cart state, and payment-ready workflows.",
-    startingPrice: "₹64,999",
+    startingPrice: "₹14,999",
     timeline: "4 to 6 weeks",
     idealFor: "D2C brands, specialty food businesses, salons, and retail stores selling online",
     deliverables: [
@@ -81,7 +81,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       heading: "Storefront engineering blueprint",
       caption: "Fast catalog browsing designed for Indian mobile shoppers",
       rows: [
-        { label: "Package baseline", value: "E-commerce from ₹64,999" },
+        { label: "Package baseline", value: "E-commerce from ₹14,999" },
         { label: "Catalog setup", value: "Up to 25 initial products" },
         { label: "Cart UX", value: "Accessible drawer & variant state" },
         { label: "Payment readiness", value: "Razorpay-ready architecture" },
@@ -97,7 +97,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       "Practical workflow automation that sorts incoming enquiries, drafts structured replies, and keeps humans in control.",
     description:
       "Instead of gimmicky chatbots that hallucinate answers, we build structured operational workflows: routing customer enquiries, summarizing leads into your inbox or CRM, and automating repetitive office steps with clear guardrails.",
-    startingPrice: "₹24,999",
+    startingPrice: "₹5,999",
     timeline: "2 to 4 weeks",
     idealFor: "Teams losing hours every week sorting enquiries, manual follow-ups, and spreadsheets",
     deliverables: [
@@ -113,7 +113,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       heading: "Enquiry & workflow automation",
       caption: "Structured routing with explicit human approval gates",
       rows: [
-        { label: "Starting project", value: "Custom AI from ₹24,999" },
+        { label: "Starting project", value: "Custom AI from ₹5,999" },
         { label: "Validation", value: "Strict typed JSON outputs" },
         { label: "Safety", value: "Human review before outbound send" },
         { label: "API billing", value: "Direct client-owned API keys" },
