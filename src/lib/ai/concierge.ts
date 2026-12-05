@@ -235,8 +235,8 @@ export async function runVisitorConciergeChat(params: {
     parts: [{ text: turn.content }],
   }));
 
-  const preferred = "gemini-3.5-flash";
-  const candidateModels = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
+  const preferred = "gemini-3.5-flash-lite";
+  const candidateModels = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
 
   let response: Awaited<ReturnType<typeof ai.models.generateContent>> | null = null;
   let usedModel = preferred;
@@ -270,6 +270,8 @@ export async function runVisitorConciergeChat(params: {
       const msg = err instanceof Error ? err.message : "";
       const canFallback =
         msg.includes("404") ||
+        msg.includes("429") ||
+        msg.includes("quota") ||
         msg.includes("not found") ||
         msg.includes("no longer available") ||
         msg.includes("503") ||
