@@ -71,7 +71,7 @@ export function normalizeConciergeMessages(
     return { ok: false, error: "Please enter a message to start chatting." };
   }
 
-  const trimmed = raw.slice(-12);
+  const trimmed = raw.slice(-6);
   const normalized: ConciergeChatTurn[] = [];
 
   for (const item of trimmed) {
@@ -165,7 +165,7 @@ export function buildConciergeSystemInstruction(currentPath?: string): string {
     topFaqs,
     "",
     "RULES:",
-    "1. Reply concisely (2–4 sentences or crisp short bullets, plain conversational text without markdown clutter).",
+    "1. Reply ultra-concisely (max 2-3 short sentences, under 45 words total, plain text without markdown clutter).",
     "2. Match the visitor's language naturally: reply in crisp English for English prompts, and respond warmly in Bengali/Banglish or Hindi/Hinglish when the visitor writes in Bengali/Banglish or Hindi/Hinglish.",
     "3. Only cite real INR prices, timelines, emails, and routes listed above. Never invent testimonials, arbitrary discounts, or undeclared external URLs.",
     "4. Note honestly if asked about portfolio concepts (The Ember & Oak, Maison Aurelia, Bun Theory) that visitors can inspect their case studies and previews on /portfolio.",
@@ -252,7 +252,7 @@ export async function runVisitorConciergeChat(params: {
             config: {
               systemInstruction: buildConciergeSystemInstruction(params.currentPath),
               temperature: 0.45,
-              maxOutputTokens: 400,
+              maxOutputTokens: 280,
               responseMimeType: "application/json",
               responseSchema: RESPONSE_SCHEMA,
             },
