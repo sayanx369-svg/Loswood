@@ -235,9 +235,9 @@ export async function runVisitorConciergeChat(params: {
     parts: [{ text: turn.content }],
   }));
 
-  const preferred = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash";
+  const preferred = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash-lite";
   const candidateModels = Array.from(
-    new Set([preferred, "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"])
+    new Set([preferred, "gemini-2.5-flash-lite", "gemini-2.5-flash"])
   );
 
   let response: Awaited<ReturnType<typeof ai.models.generateContent>> | null = null;
@@ -254,7 +254,8 @@ export async function runVisitorConciergeChat(params: {
             config: {
               systemInstruction: buildConciergeSystemInstruction(params.currentPath),
               temperature: 0.45,
-              maxOutputTokens: 1600,
+              maxOutputTokens: 600,
+              thinkingConfig: { thinkingBudget: 0 },
               responseMimeType: "application/json",
               responseSchema: RESPONSE_SCHEMA,
             },
