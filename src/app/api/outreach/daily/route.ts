@@ -67,7 +67,7 @@ ${JSON.stringify(leads)}`;
 
   try {
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(
         geminiKey
       )}`,
       {
@@ -226,4 +226,64 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
+}
+
+
+export async function GET(request: Request) {
+  const cronSecret = process.env.CRON_SECRET?.trim() ?? "";
+  if (!cronSecret) {
+    return NextResponse.json(
+      { ok: false, message: "CRON_SECRET is not configured in environment variables." },
+      { status: 503 }
+    );
+  }
+
+  const authHeader = request.headers.get("authorization")?.trim() ?? "";
+  if (authHeader !== `Bearer ${cronSecret}`) {
+    return NextResponse.json({ ok: false, message: "Unauthorized cron request." }, { status: 401 });
+  }
+
+  const adminKey = process.env.LOSEWOOD_ADMIN_KEY?.trim() ?? "";
+  const origin = new URL(request.url).origin;
+
+  const res = await fetch(`${origin}/api/outreach/daily`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-admin-key": adminKey,
+    },
+    body: JSON.stringify({
+      city: "Siliguri, West Bengal",
+      category: "cafe",
+      limit: 20,
+      demoUrl: "https://losewood.store/portfolio",
+    }),
+  });
+
+  const data = await res.json();
+
+  const webhookUrl = process.env.LOSEWOOD_WEBHOOK_URL?.trim() ?? "";
+  if (webhookUrl && data?.ok) {
+    try {
+      await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: "daily_outreach_cron",
+          ranAt: new Date().toISOString(),
+          count: data.count ?? 0,
+          leads: data.leads ?? [],
+        }),
+      });
+    } catch {
+      // Ignore webhook delivery error so cron still reports status
+    }
+  }
+
+  return NextResponse.json({
+    ok: Boolean(data?.ok),
+    source: "vercel-cron",
+    count: data?.count ?? 0,
+    message: data?.message ?? "Daily outreach cron completed.",
+  }, { status: res.status });
 }
