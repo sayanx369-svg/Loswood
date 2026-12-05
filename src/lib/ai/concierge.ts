@@ -252,7 +252,7 @@ export async function runVisitorConciergeChat(params: {
             config: {
               systemInstruction: buildConciergeSystemInstruction(params.currentPath),
               temperature: 0.45,
-              maxOutputTokens: 340,
+              maxOutputTokens: 250,
               responseMimeType: "application/json",
               responseSchema: RESPONSE_SCHEMA,
             },
