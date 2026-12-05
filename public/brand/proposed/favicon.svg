@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Losewood Favicon">
+  <title>Losewood Favicon</title>
+  <defs>
+    <linearGradient id="lw-fav-grad" x1="6" y1="5" x2="26" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5ECE0"/>
+      <stop offset="55%" stop-color="#DDC4A2"/>
+      <stop offset="100%" stop-color="#BC9772"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#171411" stroke="#362E26" stroke-width="1"/>
+  <g transform="translate(3.2, 3.2) scale(0.32)">
+    <path d="M12 11C23.5 19.5 31 31.5 27.5 43.5C24.5 52.5 17.5 58 12 61.5V11Z" fill="url(#lw-fav-grad)"/>
+    <path d="M17.5 57.5C25.5 42.5 41.5 37.5 64 37.5C61 46.5 49.5 49.5 33 50.5C25.5 51 20.5 53.5 17.5 57.5Z" fill="url(#lw-fav-grad)"/>
+    <path d="M12 67H42C55.5 67 64 59.2 66.5 48C54 51.8 39 51.8 23.5 58.2C18.5 60.4 14.5 63.2 12 67Z" fill="url(#lw-fav-grad)"/>
+  </g>
+</svg>
