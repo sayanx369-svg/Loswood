@@ -26,10 +26,25 @@ function buildSupportAutoReply(input: OrchestratorInput): {
     }
   }
 
+  const isHostingOrDomain =
+    lower.includes("domain") ||
+    lower.includes("hosting") ||
+    lower.includes("vercel");
+
+  const isDemoOrPortfolio =
+    lower.includes("demo") ||
+    lower.includes("portfolio") ||
+    lower.includes("example") ||
+    lower.includes("sample");
+
   const baseInfo =
     matches.length > 0
       ? matches[0].answer
-      : `Losewood builds custom Next.js websites (from ₹999), e-commerce storefronts (from ₹14,999), and practical AI/workflow automations (from ₹5,999), with typical replies ${LOSEWOOD_KNOWLEDGE_BASE.companyIdentity.responseWindow}. Clients retain full domain and code repository ownership.`;
+      : isHostingOrDomain
+      ? "You keep 100% ownership of your domain and code. A domain (e.g. yourbusiness.in, ~₹900–₹1,500/yr) is your web address, and Vercel hosts the site with free SSL/HTTPS (free Hobby tier works for most small businesses). We handle DNS setup and handover."
+      : isDemoOrPortfolio
+      ? "You can explore our 3 live concept websites directly: The Ember & Oak (https://loswood-8c6o.vercel.app/), Maison Aurelia (https://loswood-ipmj.vercel.app/), and Bun Theory (https://03-bun-theory.vercel.app/)."
+      : `Losewood builds custom Next.js websites (from ₹999 Launch Offer, normally ₹5,600), e-commerce storefronts (from ₹14,999), and practical AI/workflow automations (from ₹5,999), with typical replies ${LOSEWOOD_KNOWLEDGE_BASE.companyIdentity.responseWindow}. Clients retain full domain and code repository ownership.`;
 
   const discountRequested =
     (input.requestedDiscountPercent ?? 0) > MAX_AUTONOMOUS_DISCOUNT_PERCENT ||
