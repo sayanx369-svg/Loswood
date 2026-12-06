@@ -162,7 +162,7 @@ async function saveLeadsToSupabase(
   city: string,
   category: string
 ): Promise<{ saved: number; skipped: number; error?: string }> {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? "";
+  const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? "").replace(/\/+$/, "");
   const serviceKey = process.env.SUPABASE_SECRET_KEY?.trim() ?? "";
 
   if (!supabaseUrl || !serviceKey || leads.length === 0) {
@@ -379,7 +379,7 @@ export async function GET(request: Request) {
 
   // Admin dashboard fetch: return saved Pan-India leads from Supabase
   if (adminKey && providedAdminKey === adminKey) {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? "";
+    const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? "").replace(/\/+$/, "");
     const serviceKey = process.env.SUPABASE_SECRET_KEY?.trim() ?? "";
     if (!supabaseUrl || !serviceKey) {
       return NextResponse.json(
